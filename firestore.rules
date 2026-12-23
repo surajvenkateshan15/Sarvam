@@ -1,0 +1,92 @@
+rules_version = '2';
+// SARVAM 2027 — Firestore security rules.
+// Free (Spark) plan: there is no server code, so every integrity check lives here.
+// Tested by tests/rules.test.mjs (npm test).
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function adminPath() { return /databases/$(db)/documents/admins/$(request.auth.uid); }
+    function admin() { return signedIn() && exists(adminPath()); }
+    function superAdmin() { return admin() && get(adminPath()).data.role == 'super'; }
+    function depts() { return ['cse', 'ece', 'cce', 'mech', 'aids', 'rai', 'cys']; }
+
+    function okNum(v) { return (v is int || v is float) && v >= -1000 && v <= 1000; }
+    function okItem(m) {
+      return m is map && m.keys().hasOnly(depts())
+        && okNum(m.get('cse', 0)) && okNum(m.get('ece', 0)) && okNum(m.get('cce', 0))
+        && okNum(m.get('mech', 0)) && okNum(m.get('aids', 0)) && okNum(m.get('rai', 0))
+        && okNum(m.get('cys', 0));
+    }
+
+    // public/live: scores + announcements + trophies + dates, one document so a page
+    // load costs one read. Each score save changes exactly one item (named in lastItem).
+    function validLive() {
+      let n = request.resource.data;
+      let o = resource == null ? {} : resource.data;
+      let changed = resource == null ? n.keys().toSet() : n.diff(resource.data).affectedKeys();
+      return n.keys().hasOnly(['scores', 'announcements', 'awards', 'settings', 'updatedAt', 'updatedBy', 'lastItem'])
+        && n.updatedAt == request.time
+        && n.updatedBy is string
+        && (!('scores' in changed) || (
+              n.scores is map && n.lastItem is string
+              && n.scores.diff(o.get('scores', {})).affectedKeys().hasOnly([n.lastItem])
+              && okItem(n.scores.get(n.lastItem, {}))))
+        && (!('announcements' in changed) || (n.announcements is list && n.announcements.size() <= 50))
+        && (!('awards' in changed) || n.awards is map)
+        && (!('settings' in changed) || n.settings is map);
+    }
+
+    // public/hype may only move by exactly +1, for the department named in the
+    // voter's own votes/{uid} doc, which must be created in the same batch.
+    function isVote() {
+      let vp = /databases/$(db)/documents/votes/$(request.auth.uid);
+      let o = resource == null ? {'total': 0, 'dept': {}} : resource.data;
+      let n = request.resource.data;
+      let d = getAfter(vp).data.dept;
+      return signedIn() && !exists(vp) && existsAfter(vp)
+        && n.keys().hasOnly(['total', 'dept'])
+        && n.total == o.total + 1
+        && n.dept.diff(o.dept).affectedKeys().hasOnly([d])
+        && n.dept[d] == o.dept.get(d, 0) + 1;
+    }
+    function validHype() {
+      let n = request.resource.data;
+      return n.keys().hasOnly(['total', 'dept']) && n.total is int && n.total >= 0 && n.dept is map;
+    }
+
+    match /public/live {
+      allow read: if true;
+      allow create, update: if admin() && validLive();
+    }
+
+    match /public/hype {
+      allow read: if true;
+      allow create, update: if isVote() || (superAdmin() && validHype());
+    }
+
+    match /votes/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['dept', 'at'])
+        && request.resource.data.dept in depts()
+        && request.resource.data.at == request.time;
+    }
+
+    match /admins/{uid} {
+      allow read: if admin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if superAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'role'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.role in ['super', 'coord'];
+      allow delete: if superAdmin();
+    }
+
+    match /log/{id} {
+      allow read: if admin();
+      allow create: if admin()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at == request.time;
+    }
+  }
+}

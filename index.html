@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SARVAM 2027 — Rooted in Tradition. United in Celebration.</title>
 <meta name="description" content="SARVAM 2027 — the Pongal festival of Amrita Vishwa Vidyapeetham, Chennai Campus. Events, schedule, live department leaderboard, DJ Night and more." />
 <meta name="theme-color" content="#791F2D" />
-<link rel="icon" href="assets/emblem-v3.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SARVAM 2027" />
+<meta property="og:title" content="SARVAM 2027 — Amrita Chennai Pongal Festival" />
+<meta property="og:description" content="Events, schedule, live department leaderboard, DJ Night and more." />
+<!--og-url-->
+<link rel="icon" href="assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Tamil:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -47,7 +52,7 @@ h2.t{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,3.6rem);li
 .rv{opacity:0;transform:translateY(var(--y,28px));transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
 .rv.in{opacity:1;transform:none}
 .mask{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease);transition-delay:var(--d,0ms)}
-.mask.in{clip-path:inset(0)}
+.mask.in{clip-path:inset(-20%)}
 
 /* intro */
 #intro{position:fixed;inset:0;z-index:500;background:radial-gradient(circle at 50% 45%,#8a2434,#4a1220 70%);display:grid;place-items:center;transition:opacity .6s,visibility .6s;color:var(--gold-l)}
@@ -83,7 +88,9 @@ body.has-urgent .nav{top:2.3rem}
 .nav{position:fixed;top:0;left:0;right:0;z-index:70;padding:1rem 1.25rem;transition:top .3s}
 .nav-in{width:min(78rem,100%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 1rem;border-radius:999px;border:1px solid transparent;transition:background .4s,backdrop-filter .4s,box-shadow .4s,border-color .4s;color:var(--ivory)}
 .nav.s .nav-in{background:rgba(245,234,214,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -14px rgba(74,18,32,.45);border-color:rgba(196,154,72,.4);color:var(--maroon)}
-.nav .lg img{height:2.2rem;width:auto}
+.nav .lg img{height:2.5rem;width:auto}
+/* cream bar: a thin maroon edge keeps the pale letters readable */
+.nav.s .lg img{filter:drop-shadow(0 0 .6px #6d0d12) drop-shadow(0 0 .6px #6d0d12)}
 .nav ul{display:none;gap:1.4rem;font-size:.88rem;font-weight:500}
 .nav ul a{position:relative;padding:.3rem 0}
 .nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -117,7 +124,7 @@ body.has-urgent .nav{top:2.3rem}
 @keyframes sway{to{transform:rotate(2.2deg)}}
 .bird{fill:none;stroke:#3b0f1b;stroke-width:2.2;stroke-linecap:round;animation:fly 38s linear infinite;animation-delay:var(--d)}
 @keyframes fly{from{transform:translateX(-10vw)}to{transform:translateX(115vw)}}
-.hc{position:relative;z-index:5;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6.5rem 1.25rem 4.5rem}
+.hc{position:relative;z-index:5;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6.5rem 1.25rem 6.75rem}
 .hc-t{display:flex;flex-direction:column;align-items:center;text-align:center}
 .hc-e{position:relative;width:min(19rem,64vw);aspect-ratio:1;flex:none;margin-bottom:.5rem}
 .hc-e img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 30px 70px -20px rgba(40,8,12,.7),0 0 0 4px rgba(245,234,214,.85);animation:flt 7s ease-in-out infinite}
@@ -130,25 +137,26 @@ body.ready .hero-art img{opacity:.26}
 .hero-cta .btn-o{background:rgba(58,15,27,.55);backdrop-filter:blur(4px)}
 .hc .tag-ta{text-shadow:0 1px 12px rgba(58,15,27,.9);color:#fff2cf}
 @media (min-width:1000px){
-  .hero-art img{left:auto;right:3.5%;margin:0;bottom:5%;width:auto;height:min(90%,52vw);opacity:0}
+  .hero-art img{left:auto;right:3vw;margin:0;bottom:5%;width:auto;height:min(90%,42vw);opacity:0}
   body.ready .hero-art img{opacity:1}
   .hc{flex-direction:row;align-items:center;justify-content:flex-start;padding:6.5rem max(2rem,5vw) 5rem;text-align:left}
-  .hc-t{align-items:flex-start;text-align:left;flex:0 1 38rem}
+  .hc-t{align-items:flex-start;text-align:left;flex:0 1 min(38rem,48vw)}  /* text and emblem share the width, never overlap */
   .hc .campus,.hero-cta{justify-content:flex-start}
   .hero-wm{width:100%}.wm-a{width:min(31rem,100%)}
 }
+@media (min-width:1000px) and (max-width:1199px){.hero-art img{height:min(90%,34vw);right:2.5vw}}
 .nav:not(.s) ul a{text-shadow:0 1px 10px rgba(40,8,12,.75)}
 .hc .campus{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#fff2cf;text-shadow:0 1px 12px rgba(58,15,27,.85);display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;justify-content:center}
 .hc .campus img{height:2.4rem;width:auto;background:#fff;border-radius:.4rem;padding:.2rem}
 .wm-a{position:relative;display:block;width:min(36rem,86vw);margin:1rem 0 .6rem}
 .wm-a .hero-wm{display:block;width:100%;margin:0;animation:wmglow 3.2s ease-in-out infinite,wmfloat 5.5s ease-in-out infinite}
-.wm-a::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:url(assets/logo-2k27b.png) center/100% 100% no-repeat;mask:url(assets/logo-2k27b.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) -150% 0/250% 100% no-repeat;mix-blend-mode:soft-light;animation:wmshine 4.2s ease-in-out 1.2s infinite}
+.wm-a::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:url(assets/logo-2027.webp) center/100% 100% no-repeat;mask:url(assets/logo-2027.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) -150% 0/250% 100% no-repeat;mix-blend-mode:soft-light;animation:wmshine 4.2s ease-in-out 1.2s infinite}
 @keyframes wmshine{0%{background-position:-150% 0}60%,100%{background-position:150% 0}}
 @keyframes wmfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-.4deg)}}
 @keyframes wmglow{0%,100%{filter:drop-shadow(0 12px 30px rgba(40,8,12,.5)) drop-shadow(0 0 0 rgba(255,190,90,0))}50%{filter:drop-shadow(0 12px 30px rgba(40,8,12,.5)) drop-shadow(0 0 18px rgba(255,190,90,.55))}}
 .hero-wm{width:min(36rem,86vw);height:auto;margin:1rem 0 .6rem;filter:drop-shadow(0 12px 30px rgba(40,8,12,.5))}
 .hc .tag{font-family:var(--disp);font-size:clamp(1.2rem,3vw,1.9rem);font-weight:600;color:var(--ivory);text-shadow:0 2px 14px rgba(40,8,12,.5)}
-.hc .tag-ta{margin-top:.3rem;font-size:1rem;color:var(--gold-l)}
+.hc .tag-ta{margin-top:.3rem;font-size:1rem;font-weight:600;color:#fff2cf;text-shadow:0 1px 2px rgba(40,8,14,.95),0 0 14px rgba(58,15,27,.85)}
 .date-line{margin-top:1.2rem;display:inline-flex;align-items:center;gap:.9rem;padding:.8rem 1.3rem .8rem .8rem;border-radius:1.1rem;border:1.5px solid rgba(240,200,110,.7);background:linear-gradient(135deg,rgba(74,18,32,.78),rgba(122,31,47,.62));backdrop-filter:blur(8px);box-shadow:0 8px 26px rgba(0,0,0,.28),inset 0 0 0 4px rgba(240,200,110,.08);color:var(--gold-l)}
 .dl-ic{display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:.8rem;background:linear-gradient(160deg,#f6d27a,#c0902f);color:#4a1220;flex:none}.dl-ic svg{width:1.6rem;height:1.6rem}
 .dl-t{display:grid;gap:.1rem;text-align:left}.dl-t b{font-family:var(--disp);font-size:clamp(1.15rem,2.2vw,1.55rem);font-weight:700;letter-spacing:.03em;color:#fff1cf;line-height:1.15}
@@ -369,7 +377,7 @@ section{position:relative}
 .rail.drag{cursor:grabbing}
 .gi{position:relative;border-radius:1.2rem;overflow:hidden;background:var(--maroon);grid-row:span 1;color:#fff;text-align:left}
 .gi.tall{grid-row:span 2}.gi.wide{grid-column:span 2}
-.gi .im{position:absolute;inset:0;background-image:url(assets/emblem-v3.png);background-repeat:no-repeat;transition:transform 1.2s var(--ease)}
+.gi .im{position:absolute;inset:0;background-image:url(assets/emblem-v4.webp);background-repeat:no-repeat;transition:transform 1.2s var(--ease)}
 .gi:hover .im{transform:scale(1.07)}
 .gi .cap{position:absolute;left:0;right:0;bottom:0;padding:1.5rem .9rem .7rem;font-size:.72rem;background:linear-gradient(transparent,rgba(30,6,12,.85))}
 .gal-note{margin-top:.8rem;font-size:.82rem;color:color-mix(in srgb,var(--ink) 65%,transparent)}
@@ -416,6 +424,20 @@ section{position:relative}
 .hbox.pop{animation:hbpop .9s var(--ease)}
 @keyframes hbpop{30%{transform:translateY(-12px) scale(1.05);box-shadow:0 0 0 10px rgba(240,200,110,.35),0 0 70px 14px rgba(246,154,46,.6)}}
 @media (max-width:600px){.hbox{width:calc(100vw - 2rem);right:1rem}.hbox.mini{width:auto}.toast{bottom:5rem}}
+/* phones & tablets: the hype box becomes a slim bar so it never covers the page */
+@media (max-width:1099px){
+  .hbox{zoom:1;left:max(.75rem,env(safe-area-inset-left));right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));width:auto;max-width:28rem;margin-inline:auto;padding:.5rem .5rem .5rem 1.1rem;border-radius:99px;display:flex;align-items:center;gap:.6rem;text-align:left;overflow:hidden}
+  .hbox .hy-k0,.hbox .hy-cap,.hbox .hb-pts,.hbox .hy-depts,.hbox .hy-note,.hbox .hy-proto{display:none}
+  .hbox .hbc{display:flex;align-items:center;gap:.5rem;flex:1;min-width:0}
+  .hbox .hy-n{order:1;font-size:1.6rem;line-height:1;flex:none}
+  .hbox .hy-real{display:block;order:2;margin:0;font-size:.92rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .hbox .hy-real svg{width:17px;height:17px;vertical-align:-3px}
+  .hbox .hy-join{width:auto;margin:0;padding:.6rem 1rem;font-size:.84rem;white-space:nowrap;flex:none}
+  .toast{bottom:5.2rem}
+  footer{padding-bottom:5.5rem}
+}
+@media (max-width:429px){.hbox .hy-real svg{display:none}}
+@media (max-width:379px){.hbox{gap:.45rem;padding-left:.9rem}.hbox .hy-real{font-size:.72rem;gap:.3rem}.hbox .hy-real svg{display:none}.hbox .hy-join{padding:.55rem .75rem;font-size:.76rem}}
 .hfx{position:fixed;left:var(--x);bottom:4.2rem;z-index:46;font-size:var(--s);pointer-events:none;animation:hfly var(--t) ease-out forwards}
 @keyframes hfly{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-70vh) rotate(var(--r)) scale(1.1);opacity:0}}
 /* join the hype */
@@ -506,7 +528,7 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 .conf{display:none;text-align:center;gap:.7rem;justify-items:center}.mp.done .conf{display:grid}.mp.done .rf{display:none}
 .cid{font-family:var(--disp);font-size:1.8rem;color:var(--maroon);letter-spacing:.06em;padding:.4rem 1rem;border:2px dashed var(--gold);border-radius:.8rem}
 #lbx img,#lbx .big{max-width:min(92vw,70rem);max-height:84svh;border-radius:1rem}
-#lbx .big{width:min(80vw,40rem);aspect-ratio:1;background-image:url(assets/emblem-v3.png);background-repeat:no-repeat}
+#lbx .big{width:min(80vw,40rem);aspect-ratio:1;background-image:url(assets/emblem-v4.webp);background-repeat:no-repeat}
 #lbx{background:rgba(16,13,18,.92)}#lbx .mx{background:#fff;color:#000;z-index:2}
 
 /* admin */
@@ -568,15 +590,15 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 
 <div id="intro" role="presentation">
   <div class="st">
-    <div class="in-stack"><svg class="kol" viewBox="0 0 200 200" id="kolIntro" aria-hidden="true"></svg><img class="in-emb" src="assets/emblem-v3.png" alt=""></div>
-    <img class="in-wm" src="assets/logo-2k27b.png" alt="SARVAM 2K27">
+    <div class="in-stack"><svg class="kol" viewBox="0 0 200 200" id="kolIntro" aria-hidden="true"></svg><img class="in-emb" src="assets/emblem-v4.webp" alt=""></div>
+    <img class="in-wm" src="assets/logo-2027.webp" alt="SARVAM 2027">
   </div>
   <button class="in-skip" id="skip">Skip intro</button>
 </div>
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="lg" href="#home" aria-label="SARVAM 2027 home"><img src="assets/logo-2k27b.png" alt="SARVAM 2K27"></a>
+    <a class="lg" href="#home" aria-label="SARVAM 2027 home"><img src="assets/logo-2027.webp" alt="SARVAM 2027"></a>
     <ul id="navL"></ul>
     <div class="nav-r">
       <a class="bell" id="bell" href="#announcements" aria-label="Announcements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></a>
@@ -594,12 +616,12 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
   <div class="ly" data-sp=".28" id="lyMt"></div>
   <div class="ly" data-sp=".42" id="lyTm"></div>
   <div class="ly" data-sp=".58" id="lyFd"></div>
-  <div class="ly hero-art"><img src="assets/emblem-v3.png" alt="SARVAM 2027 emblem: a temple gopuram, Pongal pot, sugarcane and a decorated cow" fetchpriority="high"></div>
+  <div class="ly hero-art"><img src="assets/emblem-v4.webp" alt="SARVAM 2027 emblem: a temple gopuram, Pongal pot, sugarcane and a decorated cow" fetchpriority="high"></div>
   <div class="ly" data-sp=".78" id="lyCn"></div>
   <div class="hc">
     <div class="hc-t">
     <p class="campus rv" style="--d:100ms"><span id="campLogo"></span><span>Amrita Vishwa Vidyapeetham</span><span aria-hidden="true">•</span><span>Chennai Campus</span></p>
-    <div class="wm-a rv" style="--d:200ms;--y:20px"><img class="hero-wm" src="assets/logo-2k27b.png" alt="SARVAM 2K27"></div>
+    <div class="wm-a rv" style="--d:200ms;--y:20px"><img class="hero-wm" src="assets/logo-2027.webp" alt="SARVAM 2027"></div>
     <p class="tag rv" style="--d:300ms">Rooted in Tradition. United in Celebration.</p>
     <p class="tag-ta ta rv" style="--d:380ms">Pongalo Pongal!</p>
     <p class="date-line rv" style="--d:450ms" id="dateLine">Date to be announced</p>
@@ -620,7 +642,7 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 <section id="about" class="sec"><div class="wrap about">
   <div class="about-art rv">
     <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><use href="#kolam"/></svg>
-    <img class="mask" src="assets/emblem-v3.png" alt="SARVAM 2027 emblem: a temple gopuram, Pongal pot, sugarcane and a decorated cow" loading="lazy">
+    <img class="mask" src="assets/emblem-v4.webp" alt="SARVAM 2027 emblem: a temple gopuram, Pongal pot, sugarcane and a decorated cow" loading="lazy">
   </div>
   <div>
     <span class="eyebrow rv">About SARVAM</span>
@@ -630,14 +652,13 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
     <div class="facts rv" style="--d:260ms">
       <div class="fact"><b data-count="departments">0</b><span>Departments</span></div>
       <div class="fact"><b data-count="events">0</b><span>Events</span></div>
-      <div class="fact"><b data-count="registrations">0</b><span>Registrations</span></div>
     </div>
   </div>
 </div></section>
 
 <!-- ROOTS (pinned story) -->
 <section id="roots" class="story"><div class="story-s"><div class="wrap story-g">
-  <div class="story-vis"><div class="sun"></div><div class="fl"><i class="halo"></i><img src="assets/pot-harvest.png" alt="A decorated Pongal pot of rice with coconuts, sugarcane and rice stalks on a kolam" loading="lazy"><i class="gsh"></i></div></div>
+  <div class="story-vis"><div class="sun"></div><div class="fl"><i class="halo"></i><img src="assets/pot-harvest.webp" alt="A decorated Pongal pot of rice with coconuts, sugarcane and rice stalks on a kolam" loading="lazy"><i class="gsh"></i></div></div>
   <div class="story-t" id="storyT">
     <div class="step on"><small>01 · The harvest</small><h3>Thank the sun, the soil, the farmer.</h3><p>Pongal is the Tamil harvest festival — a thank-you to the sun, to the land and to everyone whose work feeds us.</p></div>
     <div class="step"><small>02 · The pot overflows</small><h3 class="ta">Pongalo Pongal!</h3><p>Fresh rice is boiled in a new clay pot until it overflows, and everyone cheers together — a wish for abundance in the year ahead.</p></div>
@@ -680,10 +701,10 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 <section id="leaderboard" class="sec lbs"><div class="wrap" id="lb">
   <span class="eyebrow rv">Department championship</span>
   <h2 class="t rv" style="--d:80ms">Live leaderboard</h2>
-  <p class="lead rv" style="--d:140ms">Points come only from verified, approved results. Everyone starts at zero.</p>
+  <p class="lead rv" style="--d:140ms">Points are entered by the organisers as each event finishes and appear here instantly. Everyone starts at zero.</p>
   <div class="lb-bar">
     <div class="chips" id="lbChips" role="group" aria-label="Leaderboard category" style="margin:0"></div>
-    <div class="lb-meta"><span class="demo" id="demoB">Demo data</span><span id="lbUp">Updated —</span>
+    <div class="lb-meta"><span id="lbUp">Updated —</span>
       <button class="btn btn-g" id="projBtn" style="padding:.5rem 1rem;font-size:.8rem">Projector mode</button></div>
   </div>
   <div class="podium" id="podium"></div>
@@ -770,7 +791,7 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
         <button class="btn btn-g hy-join mag" id="hyBtn">Join the Hype</button>
         <p class="hy-note" id="hyNote">Be part of the biggest celebration on campus.</p>
         <h4 class="hy-lbt">🏆 Hype Leaderboard</h4><ol class="hy-bars" id="hyBars" aria-label="Hype leaderboard by department"></ol>
-        <p class="hy-proto">Prototype: hype is counted in this browser only. A shared live count and one-vote-per-student checks arrive with the secure backend.</p>
+        <p class="hy-proto" id="hyProto">One vote per device. The count refreshes automatically.</p>
       </div>
     </div>
   </div>
@@ -786,7 +807,7 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 
 <footer id="contact"><div class="wrap">
   <div class="ft-g">
-    <div><img class="ft-wm" src="assets/logo-2k27b.png" alt="SARVAM 2K27">
+    <div><img class="ft-wm" src="assets/logo-2027.webp" alt="SARVAM 2027">
       <div class="ft-camp"><span id="ftLogo"></span><b>Amrita Vishwa Vidyapeetham</b><br>Chennai Campus<br><span style="opacity:.75">Event coordinators and phone numbers are listed on each event.</span></div></div>
     <div><h4>Explore</h4><ul id="ftQ"></ul></div>
     <div><h4>Festival</h4><ul><li><a href="#events">Events</a></li><li><a href="#leaderboard">Leaderboard</a></li><li><a href="#dj">DJ Night</a></li><li><a href="#announcements">Announcements</a></li><li><a id="ftVol" href="#contact" target="_blank" rel="noopener noreferrer">Volunteer with us ↗</a></li></ul></div>
@@ -801,25 +822,6 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
   <div class="eyebrow" id="evCat"></div><h2 id="evT"></h2><div class="poster" id="evP"></div><p id="evD"></p><dl class="dl" id="evDl"></dl>
   <div class="rulebox" id="evRules" hidden><h3>Rules &amp; Regulations</h3><ol id="evRl"></ol></div>
   <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-m" id="evReg">Register for this event</button><button class="btn btn-o" id="evLink" style="color:var(--maroon)">Copy link</button></div></div></div>
-
-<!-- Registration modal -->
-<div class="modal" id="rgM" role="dialog" aria-modal="true" aria-labelledby="rgT"><div class="mp" id="rgP"><button class="mx" data-close aria-label="Close">×</button>
-  <div class="rf"><span class="eyebrow">Registration</span><h2 id="rgT">Join the celebration</h2>
-    <div class="note" style="margin-top:.8rem">Prototype: entries are stored only in this browser. Real registration opens after the secure backend and college approval are in place.</div>
-    <form class="f" id="rgF" novalidate>
-      <label>Student name<input name="name" required autocomplete="off" placeholder="Your full name"></label>
-      <label>College roll number<input name="roll" required autocomplete="off" placeholder="e.g. CH.EN.U4CSE00000"></label>
-      <label>Department<select name="dept" required></select></label>
-      <label>Event<select name="event" required></select></label>
-      <div class="seg" role="radiogroup" aria-label="Registration type"><label><input type="radio" name="type" value="Individual" checked> Individual</label><label><input type="radio" name="type" value="Team"> Team</label></div>
-      <label id="teamL" hidden>Team members<textarea name="team" rows="3" placeholder="Names and roll numbers, one per line"></textarea></label>
-      <p class="err" id="rgE" role="alert"></p>
-      <button class="btn btn-g" type="submit" style="justify-content:center">Submit registration</button>
-    </form></div>
-  <div class="conf"><span class="eyebrow">Received</span><h2 style="margin:0">Registration received</h2><div class="cid" id="cId"></div>
-    <p id="cTxt" style="font-size:.9rem"></p><p class="note">Status: Pending approval by organizers.</p>
-    <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center"><button class="btn btn-m" id="cDl">Download confirmation</button><button class="btn btn-o" data-close style="color:var(--maroon)">Close</button></div></div>
-</div></div>
 
 <!-- Lightbox -->
 <div class="modal" id="lbx" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="mx" data-close aria-label="Close">×</button><div id="lbxC"></div></div>
@@ -836,8 +838,11 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
    ====================================================================== */
 const CFG = {
   campusLogo: '',               // e.g. 'assets/amrita.png' once the campus logo file is added
-  links: {                      // paste official Google Form links here when ready
-    register: 'https://forms.office.com/r/2jLhKuGNvt',               // event registration form; empty = use the built-in registration form
+  /* Firebase web config — paste from Firebase console → Project settings → Your apps (see SETUP.md).
+     This is public by design; security comes from firestore.rules. null = live data off. */
+  firebase: null,
+  links: {                      // official form links; each event's own form is in EVENTS below
+    register: 'https://forms.office.com/r/2jLhKuGNvt',               // general "Register Now" form; empty = button scrolls to the events list
     volunteer: 'https://forms.office.com/Pages/ResponsePage.aspx?id=SCk8t0tCm0CGtiJQQjuHDeWzY0YSSl5AspWy2rT1zjxUMjhDV0NGTlpRVkZMQlRVRjU5ME05SU9ZTi4u',
     stall: '',                  // stall registration form; empty = card shows "coming soon"
   },
@@ -856,12 +861,12 @@ const DEPTS = [
 const CAT = {sports:'Sports',fun:'Fun Games',trad:'Traditional',cultural:'Cultural'};
 /* form = official registration link (opens in a new tab) · contacts = [name, phone] · team = team size · extra = [label, url] more forms */
 const EVENTS = [
-  {id:'volleyball',cat:'sports',name:'Volleyball',start:'2026-12-21T15:45',end:'18:30',venue:'Volleyball Court',team:'6 players per team',desc:'Inter-department volleyball matches.',form:'https://forms.office.com/r/sAwCeJaBEY',contacts:[['Rathish', '88254 98968'], ['Hrithik', '82483 70046']]},
-  {id:'footballt',cat:'sports',name:'Football',start:'2026-12-22T15:45',end:'18:30',venue:'Football Court',desc:'Football tournament with cash prizes for winners and runners-up.',team:'7 per team (including goalkeeper)',form:'https://forms.office.com/r/XUALUHBfMC',contacts:[['Linkesh', '73970 74785'], ['Surdish', '82480 54974']]},
-  {id:'throwball',cat:'sports',name:'Throwball (Girls)',start:'2026-12-23T15:45',end:'18:30',venue:'Volleyball Court',team:'7 players per team',desc:'Inter-department throwball matches for girls.',contacts:[['Dhathri', '93903 00285']]},
-  {id:'kabaddi',cat:'sports',name:'Kabaddi',start:'2026-12-29T15:45',end:'18:30',venue:'Badminton Court',team:'7 players per team',desc:'Inter-department kabaddi matches.',form:'https://forms.office.com/r/HfKrbrzdQ7',contacts:[['Vishnu', '99447 88719'], ['Pradeep', '82205 94537']]},
-  {id:'basketballg',cat:'sports',name:'Basketball (Girls)',start:'2026-12-30T15:45',end:'18:30',venue:'Old Basketball Court',team:'5 to 8 players per team',desc:'Inter-department basketball matches for girls.',form:'https://forms.office.com/r/dFKsfguAWs',contacts:[['Niharika', '72074 65591']]},
-  {id:'basketballb',cat:'sports',name:'Basketball (Boys)',start:'2026-12-30T15:45',end:'18:30',venue:'Old Basketball Court',team:'5 to 8 players per team',desc:'Inter-department basketball matches for boys.',form:'https://forms.office.com/r/dFKsfguAWs',contacts:[['Sanjay', '93441 34628'], ['Suraj', '63748 08659']]},
+  {id:'volleyball',cat:'sports',name:'Volleyball',start:'2026-12-21T15:45',end:'18:30',venue:'Volleyball Court',team:'6 players per team',desc:'Inter-department volleyball matches.',form:'https://forms.cloud.microsoft/r/dLbYuDyN0F',contacts:[['Rathish', '88254 98968'], ['Hrithik', '82483 70046']]},
+  {id:'footballt',cat:'sports',name:'Football',start:'2026-12-22T15:45',end:'18:30',venue:'Football Court',desc:'Football tournament with cash prizes for winners and runners-up.',team:'7 per team (including goalkeeper)',form:'https://forms.cloud.microsoft/r/LzNmMKzMXW',contacts:[['Linkesh', '73970 74785'], ['Surdish', '82480 54974']]},
+  {id:'throwball',cat:'sports',name:'Throwball (Girls)',start:'2026-12-23T15:45',end:'18:30',venue:'Volleyball Court',team:'7 players per team',desc:'Inter-department throwball matches for girls.',form:'https://forms.cloud.microsoft/r/UzhgsE2k6A',contacts:[['Dhathri', '93903 00285']]},
+  {id:'kabaddi',cat:'sports',name:'Kabaddi',start:'2026-12-29T15:45',end:'18:30',venue:'Badminton Court',team:'7 players per team',desc:'Inter-department kabaddi matches.',form:'https://forms.cloud.microsoft/r/jyZn85rggD',contacts:[['Vishnu', '99447 88719'], ['Pradeep', '82205 94537']]},
+  {id:'basketballg',cat:'sports',name:'Basketball (Girls)',start:'2026-12-30T15:45',end:'18:30',venue:'Old Basketball Court',team:'5 to 8 players per team',desc:'Inter-department basketball matches for girls.',form:'https://forms.cloud.microsoft/r/UY2eNtRNiW',contacts:[['Niharika', '72074 65591']]},
+  {id:'basketballb',cat:'sports',name:'Basketball (Boys)',start:'2026-12-30T15:45',end:'18:30',venue:'Old Basketball Court',team:'5 to 8 players per team',desc:'Inter-department basketball matches for boys.',form:'https://forms.cloud.microsoft/r/AArdj1FFCA',contacts:[['Sanjay', '93441 34628'], ['Suraj', '63748 08659']]},
   {id:'cricket',cat:'sports',name:'Cricket',start:'2027-01-01T09:45',end:'18:30',venue:'Cricket Ground',desc:'Cricket tournament with cash prizes for winners and runners-up.',team:'As per tournament rules',form:'https://forms.office.com/r/URgDgN90P1',contacts:[['Yuga', '99948 44484'], ['Yokesh', '70100 43165'], ['Pradeep', '82205 94537']]},
   {id:'balloon',cat:'fun',name:'Balloon Balance Race',desc:'A fun-game race of balance and nerve.'},
   {id:'sponge',cat:'fun',name:'Sponge Water Relay',desc:'A team relay passing water with sponges.'},
@@ -878,29 +883,30 @@ const EVENTS = [
   {id:'cultural',cat:'cultural',name:'Dance, Music & more',desc:'Be part of SARVAM Culturals — dance, singing, instrumental and more.',form:'https://forms.office.com/r/2XMi4f5Yep',contacts:[['Nithyanandan','+91 93453 83566'],['Nandini','+91 81256 37006']],extra:[['Register now and be part of the celebration — New Year Cultural Performances, 31 Dec (Dance · Singing · Instrumental · open to all students)','https://forms.office.com/r/2jLhKuGNvt'],['New Year Celebration — 31 Dec, 9 PM – 12 AM (entry form)','https://forms.office.com/r/vr99HLkAWK?origin=lprLink']]}
 ];
 const FEATURED = ['volleyball','kabaddi','basketballg','kolam','uriyadi','pongal'];
-const FUN_PTS=[10,8,6,5,4,3,2], TRAD_PTS=[20,16,12,10,8,6,4];
 const AWARDS = ['Overall SARVAM Champion','Overall Runner-up','Sports Champion','Fun Games Champion','Traditional Events Champion','Best Traditional Attire','Best Audience Support','Best Department Spirit'];
 
 /* ======================================================================
-   helpers + store (localStorage prototype; Firebase replaces this later)
+   helpers + cache. Live data comes from Firebase (js/live.js); the last copy
+   is kept in localStorage so the page still shows results offline.
    ====================================================================== */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(pointer: fine)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const bc='BroadcastChannel' in window?new BroadcastChannel('sarvam27'):null;
 const store={
   get(k,d){try{const v=localStorage.getItem('sarvam27.'+k);return v==null?d:JSON.parse(v)}catch{return d}},
-  set(k,v){localStorage.setItem('sarvam27.'+k,JSON.stringify(v));bc&&bc.postMessage(k);}
+  set(k,v){try{localStorage.setItem('sarvam27.'+k,JSON.stringify(v))}catch{}}
 };
-/* one-time cleanup: remove any CYS vote already stored in this browser */
-(()=>{ if(!store.get('hypeWiped1',false)){ store.set('hype',{count:0,dept:{}}); store.set('hypeAt',0); store.set('hypedDept',''); store.set('hyped',false); store.set('hypeWiped1',true); } })();
-(()=>{ if(store.get('cysCleared',false)) return; const h=store.get('hype',null);
-  if(h&&h.dept&&h.dept.cys){ h.count=Math.max(0,(h.count||0)-h.dept.cys); delete h.dept.cys; store.set('hype',h);
-    if(store.get('hypedDept','')==='cys'){ store.set('hyped',false); store.set('hypedDept',''); } }
-  store.set('cysCleared',true); })();
-const settings=()=>({mainDate:CFG.mainDate,djDate:CFG.djDate,demo:false,...store.get('settings',{})});
+/* live state: public/live (scores, announcements, awards, settings) and public/hype */
+const EMPTY_LIVE={scores:{},announcements:[],awards:{},settings:{},updatedAt:null};
+let LIVE={...EMPTY_LIVE,...store.get('live',{})};
+let HYPE={total:0,dept:{},...store.get('hypeLive',{})};
+let NET={ok:true,quota:false,started:false};   // started = first live snapshot received this visit
+const LIVE_ON=!!(CFG.firebase&&CFG.firebase.apiKey)||(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('emu'));
+const settings=()=>{ const s=LIVE.settings||{}; return {mainDate:'mainDate' in s?s.mainDate:CFG.mainDate,djDate:'djDate' in s?s.djDate:CFG.djDate}; };
+const extLink=u=>/^https?:\/\//i.test(u||'');
+const fmtPts=v=>{ const r=Math.round((+v||0)*100)/100; return r.toLocaleString('en-IN'); };
 const evById=id=>EVENTS.find(e=>e.id===id);
 const dept=id=>DEPTS.find(d=>d.id===id);
 const fmtDate=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -908,7 +914,7 @@ const fmtT=e=>e.nt?'Time to be announced':e.end?fmtTime(e.start)+' to '+fmtTime(
 const fmtTime=iso=>new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 function evStatus(e){ if(e.status) return e.status; if(!e.start) return 'Upcoming'; const t=+new Date(e.start),t2=e.end?+new Date(e.start.slice(0,11)+e.end):t+4*36e5,n=Date.now(); return n<t?'Upcoming':n<t2?'Ongoing':'Completed'; }
 const stCls={Upcoming:'up',Ongoing:'og',Completed:'cp',Postponed:'pp',Cancelled:'cn'};
-const ptsLabel=e=>e.cat==='fun'?'10 pts':e.cat==='trad'?'20 pts':e.cat==='sports'?'Points TBC':'TBA';
+const ptsLabel=e=>{ const m=(LIVE.scores||{})[e.id]; return m&&Object.values(m).some(v=>+v)?'Results out':'Counts to overall'; };
 
 /* ======================================================================
    scroll engine
@@ -1023,7 +1029,7 @@ cdMount($('#heroCd'),'mainDate','🎉 SARVAM is live!');
 cdMount($('#djCd'),'djDate','🎧 The night begins!');
 function dateLine(){ const d=settings().mainDate; const el=$('#dateLine'); el.style.display=d?'':'none'; if(!d)return;
   const D=x=>new Date(x), wd=x=>D(x).toLocaleDateString('en-GB',{weekday:'long'}), full=x=>D(x).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  const range=CFG.mainEnd&&!store.get('settings',{}).mainDate, e2=range?CFG.mainEnd+'T00:00':null;
+  const range=CFG.mainEnd&&!('mainDate' in (LIVE.settings||{})), e2=range?CFG.mainEnd+'T00:00':null;
   const big=range?D(d).getDate()+' – '+full(e2):full(d), sub=range?wd(d)+' & '+wd(e2):wd(d);
   el.innerHTML=`<span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></span><span class="dl-t"><b>${big}</b><small>${sub}</small></span>`; }
 dateLine();
@@ -1032,7 +1038,9 @@ dateLine();
    reveals
    ====================================================================== */
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)} }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-const watch=()=>$$('.rv:not(#home .rv):not(.in),.mask:not(.in)').forEach(el=>io.observe(el));
+/* .mask starts fully clipped, which browsers count as 0% visible, so it needs a zero threshold */
+const ioMask=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');ioMask.unobserve(e.target)} }),{threshold:0,rootMargin:'0px 0px -10% 0px'});
+const watch=()=>{ $$('.rv:not(#home .rv):not(.in)').forEach(el=>io.observe(el)); $$('.mask:not(.in)').forEach(el=>ioMask.observe(el)); };
 watch();
 
 /* ======================================================================
@@ -1100,9 +1108,10 @@ function openEvent(id){ const e=evById(id); if(!e)return; curEv=e;
   const contactHtml=e=>(e.contacts?e.contacts.map(([n,t])=>`${esc(n)} — <a href="tel:${t.replace(/[^+\d]/g,'')}">${esc(t)}</a>`).join('<br>'):'Event coordinators listed on the registration form')+(e.extra?'<br><br>'+e.extra.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>`).join('<br>'):'');
   $('#evDl').innerHTML=row('Date',e.start?fmtDate(e.start):tba)+row('Time',e.start?(e.nt?tba:e.end?fmtT(e):fmtTime(e.start)+' onwards'):tba)+row('Venue',esc(e.venue||tba))+row('Points',ptsLabel(e))+row('Team size',esc(e.team||tba))+row('Eligibility','Amrita Chennai students')+row('Deadline',tba)+row('Contact',contactHtml(e))+row('Status',e.start?evStatus(e):'Upcoming');
   { const r=RULES[e.id]; $('#evRules').hidden=!r; $('#evRl').innerHTML=r?r.map(x=>'<li>'+esc(x)+'</li>').join(''):''; }
-  $('#evReg').style.display=e.cat==='cultural'&&!e.form?'none':''; openM('#evM'); history.replaceState(null,'','#event='+id); }
-$('#evReg').onclick=()=>{ if(curEv.form){ window.open(curEv.form,'_blank','noopener'); return; } closeM('#evM'); openReg(curEv.id); };
-$('#evLink').onclick=()=>{ const u=location.origin+location.pathname+'#register='+curEv.id; navigator.clipboard&&navigator.clipboard.writeText(u); $('#evLink').textContent='Registration link copied'; setTimeout(()=>$('#evLink').textContent='Copy link',1800); };
+  { const rb=$('#evReg'), has=extLink(e.form); rb.style.display=e.cat==='cultural'&&!has?'none':''; rb.disabled=!has; rb.textContent=has?'Register for this event':'Registration opens soon'; }
+  openM('#evM'); history.replaceState(null,'','#event='+id); }
+$('#evReg').onclick=()=>openReg(curEv.id);
+$('#evLink').onclick=()=>{ const u=location.origin+location.pathname+'#event='+curEv.id; navigator.clipboard&&navigator.clipboard.writeText(u); $('#evLink').textContent='Event link copied'; setTimeout(()=>$('#evLink').textContent='Copy link',1800); };
 /* horizontal pinned scroller (desktop) */
 (function hscroll(){
   const hs=$('#hs'),t=$('#hsT'); let max=0;
@@ -1139,82 +1148,88 @@ document.addEventListener('click',e=>{ const a=e.target.closest('[data-ics]'); i
 function dl(name,text,type='text/plain'){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),500); }
 
 /* ======================================================================
-   scoring engine + leaderboard
+   scoring + leaderboard (points are typed in by admins; every category counts)
    ====================================================================== */
-const pointsFor=(ev,pos)=>{ pos=+pos; if(!pos)return 0; const t=ev.cat==='fun'?FUN_PTS:ev.cat==='trad'?TRAD_PTS:null; return t?(t[pos-1]||0):0; };
+const SCORE_CATS=['sports','fun','trad','cultural','attire','audience'];
+const scoreItems=()=>[...EVENTS.map(e=>({id:e.id,name:e.name,cat:e.cat})),{id:'attire',name:'Department attire',cat:'attire'},{id:'audience',name:'Audience participation',cat:'audience'}];
+const itemDone=id=>{ const m=(LIVE.scores||{})[id]; return !!m&&Object.values(m).some(v=>+v); };
 function computeScores(){
-  const R=store.get('results',{}), per={}; DEPTS.forEach(d=>per[d.id]={fun:0,trad:0,attire:0,audience:0});
-  for(const [id,r] of Object.entries(R)){ if(r.status!=='published')continue;
-    if(id==='attire'||id==='audience'){ for(const [d,v] of Object.entries(r.data)) if(per[d]) per[d][id]=+v||0; }
-    else{ const ev=evById(id); if(!ev)continue; for(const [d,pos] of Object.entries(r.data)) if(per[d]&&(ev.cat==='fun'||ev.cat==='trad')) per[d][ev.cat]+=pointsFor(ev,pos); } }
+  const per={}; DEPTS.forEach(d=>per[d.id]=Object.fromEntries(SCORE_CATS.map(c=>[c,0])));
+  const S=LIVE.scores||{}; scoreItems().forEach(it=>{ const m=S[it.id]; if(m) DEPTS.forEach(d=>{ per[d.id][it.cat]+=+m[d.id]||0; }); });
   return per;
 }
-const LB_CATS=[['overall','Overall'],['fun','Fun Games'],['trad','Traditional'],['attire','Attire'],['audience','Audience']];
-const catVal=(s,c)=>c==='overall'?s.fun+s.trad+s.attire+s.audience:s[c];
-const maxPoints=()=>EVENTS.filter(e=>e.cat==='fun').length*10+EVENTS.filter(e=>e.cat==='trad').length*20+40;
+const LB_CATS=[['overall','Overall'],['sports','Sports'],['fun','Fun Games'],['trad','Traditional'],['cultural','Cultural'],['attire','Attire'],['audience','Audience']];
+const catVal=(s,c)=>Math.round((c==='overall'?SCORE_CATS.reduce((a,k)=>a+s[k],0):s[c])*100)/100;
+const hasResults=()=>scoreItems().some(it=>itemDone(it.id));
+function netNote(){
+  if(!LIVE_ON) return 'Live results will appear here once the results system is switched on.';
+  if(NET.quota) return 'Live updates are paused for today (free limit reached) — showing the last known results. They resume at 1:30 PM IST.';
+  if(!NET.ok) return 'Can’t reach live results right now — showing the last known results. Retrying automatically.';
+  return '';
+}
 let lbCat='overall', prevRank={}, shown={};
 function buildLB(){
   $('#lbChips').innerHTML=LB_CATS.map(([k,l])=>`<button class="chip ${lbCat===k?'on':''}" data-c="${k}" aria-pressed="${lbCat===k}">${l}</button>`).join('');
   $('#lbRows').style.height=DEPTS.length*3.3+'rem';
   $('#lbRows').innerHTML=DEPTS.map(d=>`<div class="lr" id="lr-${d.id}" style="--i:0;--dc:${d.c}"><div><span class="rn">–</span><span class="nm">${d.ab}<small>${d.fn}</small></span><span class="pt">0</span><span class="ch z">–</span></div></div>`).join('');
 }
-function tween(el,from,to){ if(reduced||from===to){el.textContent=to;return} const t0=performance.now(); (function s(n){const p=clamp((n-t0)/700);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(t0); }
+function tween(el,from,to){ if(reduced||from===to){el.textContent=fmtPts(to);return} const t0=performance.now(); (function s(n){const p=clamp((n-t0)/700);el.textContent=p<1?Math.round(from+(to-from)*(1-Math.pow(1-p,3))).toLocaleString('en-IN'):fmtPts(to);if(p<1)requestAnimationFrame(s)})(t0); }
 function renderLB(){
-  const sc=computeScores(), st=settings(); $('#demoB').classList.toggle('on',!!st.demo);
+  const sc=computeScores();
   const list=DEPTS.map(d=>({d,v:catVal(sc[d.id],lbCat)})).sort((a,b)=>b.v-a.v||DEPTS.indexOf(a.d)-DEPTS.indexOf(b.d));
   let rank=0,pv=null; list.forEach((x,i)=>{ if(x.v!==pv){rank=i+1;pv=x.v} x.rank=rank; });
-  const any=list.some(x=>x.v>0), key=lbCat;
+  const any=hasResults(), key=lbCat;
   list.forEach((x,i)=>{ const row=$('#lr-'+x.d.id); row.style.setProperty('--i',i);
     $('.rn',row).textContent=any?x.rank:'–'; tween($('.pt',row),shown[x.d.id]??0,x.v); shown[x.d.id]=x.v;
     const pr=prevRank[key+x.d.id], ch=$('.ch',row); const diff=pr==null||!any?0:pr-x.rank;
     ch.className='ch '+(diff>0?'u':diff<0?'d':'z'); ch.textContent=diff>0?'▲ '+diff:diff<0?'▼ '+(-diff):'–'; prevRank[key+x.d.id]=x.rank; });
   const top=list.slice(0,3), H=[0,'6.5rem','5rem','3.8rem'];
-  $('#podium').innerHTML=[1,0,2].map(i=>{ const x=top[i]; const p=i+1; return `<div class="pd p${p}"><span class="nm">${any?x.d.ab:'—'}</span><span class="pt">${any?x.v+' pts':'—'}</span><div class="bl" style="height:${any?H[p]:'2.6rem'}">${p}</div></div>`; }).join('');
-  $('#lbNote').textContent=(any?'':'No verified results yet — scores will appear here as results are published. ')+`Maximum available (excluding sports): ${maxPoints()} points. Sports points are not finalised.`;
-  const u=store.get('updated',null); $('#lbUp').textContent=u?'Updated '+new Date(u).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Updated — (no results yet)';
+  $('#podium').innerHTML=[1,0,2].map(i=>{ const x=top[i]; const p=i+1; return `<div class="pd p${p}"><span class="nm">${any?x.d.ab:'—'}</span><span class="pt">${any?fmtPts(x.v)+' pts':'—'}</span><div class="bl" style="height:${any?H[p]:'2.6rem'}">${p}</div></div>`; }).join('');
+  $('#lbNote').textContent=[netNote(),any?'':'No results yet — scores appear here the moment organisers enter them.'].filter(Boolean).join(' ');
+  const u=LIVE.updatedAt; $('#lbUp').textContent=u&&any?'Updated '+new Date(u).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Updated — (no results yet)';
   $$('#lbChips .chip').forEach(c=>{c.classList.toggle('on',c.dataset.c===lbCat);c.setAttribute('aria-pressed',c.dataset.c===lbCat)});
-  const R=store.get('results',{}); const pub=Object.entries(R).filter(([,r])=>r.status==='published');
-  $('#resL').innerHTML=pub.length?pub.map(([id,r])=>{ const ev=evById(id); const nm=ev?ev.name:id==='attire'?'Department attire':'Audience participation';
-    const ord=Object.entries(r.data).filter(([,v])=>+v>0).sort((a,b)=>id==='attire'||id==='audience'?b[1]-a[1]:a[1]-b[1]).slice(0,3).map(([d])=>dept(d).ab);
-    return `<li><span>${esc(nm)}</span><span>${ord.join(' · ')||'—'}</span></li>`}).join(''):`<li><span style="opacity:.7">No results published yet.</span><span></span></li>`;
+  const S=LIVE.scores||{}, done=scoreItems().filter(it=>itemDone(it.id));
+  $('#resL').innerHTML=done.length?done.map(it=>{ const ord=Object.entries(S[it.id]).filter(([d,v])=>dept(d)&&+v).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([d,v])=>`${dept(d).ab} ${fmtPts(v)}`);
+    return `<li><span>${esc(it.name)}</span><span>${ord.join(' · ')||'—'}</span></li>`}).join(''):`<li><span style="opacity:.7">No results published yet.</span><span></span></li>`;
   renderAwards(); renderDepts(sc);
 }
 $('#lbChips').addEventListener('click',e=>{const b=e.target.closest('[data-c]'); if(b){lbCat=b.dataset.c;renderLB()}});
 $('#projBtn').onclick=()=>{ const lb=$('#lb'); const on=lb.classList.toggle('proj'); $('#projBtn').textContent=on?'Exit projector mode':'Projector mode'; on?lock():unlock(); if(on&&lb.requestFullscreen)lb.requestFullscreen().catch(()=>{}); else if(!on&&document.fullscreenElement)document.exitFullscreen(); };
 document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&$('#lb').classList.contains('proj')){ $('#lb').classList.remove('proj'); $('#projBtn').textContent='Projector mode'; unlock(); } });
-function renderAwards(){ if(!$('#awards')) return; const W=store.get('awards',{}); $('#awards').innerHTML=AWARDS.map((a,i)=>{ const w=W[i]; return `<div class="aw ${w?'won':''}"><svg aria-hidden="true"><use href="#trophy"/></svg><b>${a}</b><span>${w?dept(w).ab:'To be announced'}</span></div>`; }).join(''); }
+function renderAwards(){ if(!$('#awards')) return; const W=LIVE.awards||{}; $('#awards').innerHTML=AWARDS.map((a,i)=>{ const w=W[i]; return `<div class="aw ${w?'won':''}"><svg aria-hidden="true"><use href="#trophy"/></svg><b>${a}</b><span>${w?dept(w).ab:'To be announced'}</span></div>`; }).join(''); }
 function renderDepts(sc){
-  const tot=DEPTS.map(d=>({d,v:catVal(sc[d.id],'overall')})).sort((a,b)=>b.v-a.v); const any=tot.some(x=>x.v>0);
-  const W=store.get('awards',{});
+  const tot=DEPTS.map(d=>({d,v:catVal(sc[d.id],'overall')})).sort((a,b)=>b.v-a.v); const any=hasResults();
+  const W=LIVE.awards||{};
   $('#dGrid').innerHTML=DEPTS.map((d,i)=>{ const rk=tot.findIndex(x=>x.d.id===d.id)+1; const won=AWARDS.filter((a,k)=>W[k]===d.id);
     return `<article class="dcard rv in" style="--dc:${d.c}"><span class="rk">${any?'#'+rk:'—'}</span><div class="ab">${d.ab}</div><p class="fn">${d.fn}</p>
-    <dl><dt>Points</dt><dd>${catVal(sc[d.id],'overall')}</dd><dt>Dress code</dt><dd>To be confirmed</dd><dt>Awards</dt><dd>${won.length?won.length+' won':'—'}</dd></dl></article>`; }).join('');
+    <dl><dt>Points</dt><dd>${fmtPts(catVal(sc[d.id],'overall'))}</dd><dt>Dress code</dt><dd>To be confirmed</dd><dt>Awards</dt><dd>${won.length?won.length+' won':'—'}</dd></dl></article>`; }).join('');
 }
 buildLB(); renderLB();
-let lbUpd=0; bc&&(bc.onmessage=()=>refreshAll()); addEventListener('storage',e=>{ if(e.key&&e.key.startsWith('sarvam27.'))refreshAll() });
-function refreshAll(){ typeof renderHype==='function'&&renderHype(); renderLB();renderSchedule(); dateLine(); renderAnns(); renderFacts(); if($('#admin').classList.contains('open'))renderAdmin(); }
+function refreshAll(){ renderHype(); renderLB(); renderSchedule(); dateLine(); renderAnns(); renderFacts();
+  /* don't redraw the admin panel under someone who is typing in it */
+  const f=document.activeElement; if(adminEl.classList.contains('open')&&!adm.dirty&&!(f&&adminEl.contains(f)&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))) renderAdmin(); }
 
 /* ======================================================================
-   facts (real numbers from the store), announcements, urgent bar
+   facts, announcements (live), urgent bar
    ====================================================================== */
-function renderFacts(){ const v={departments:DEPTS.length,events:EVENTS.filter(e=>e.cat!=='cultural').length,registrations:store.get('registrations',[]).length};
+function renderFacts(){ const v={departments:DEPTS.length,events:EVENTS.filter(e=>e.cat!=='cultural').length};
   $$('[data-count]').forEach(el=>{ const to=v[el.dataset.count],from=+el.textContent||0; el._to=to; if(el.dataset.seen) tween(el,from,to); }); }
 new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ $$('[data-count]').forEach(el=>{el.dataset.seen=1;tween(el,0,el._to||0)}); o.disconnect(); } }),{threshold:.4}).observe($('.facts')); renderFacts();
 const BASE_ANN=[
   {id:'b1',t:'Sports fixtures confirmed',b:'Volleyball on 28 Dec 2026, Kabaddi on 30 Dec 2026 and Basketball on 31 Dec 2026 — all from 3:45 PM onwards.',d:'2026-12-16'},
   {id:'b2',t:'Main Pongal celebration — date to be announced',b:'We will publish the date and programme timings here as soon as they are confirmed.',d:'2026-12-16'}];
-function renderAnns(){ const list=[...store.get('announcements',[]),...BASE_ANN];
+function renderAnns(){ const LA=LIVE.announcements||[], list=[...LA,...BASE_ANN];
   $('#anns').innerHTML=list.map(a=>`<article class="an ${a.urgent?'urg':''}"><time>${a.urgent?'Urgent · ':''}${fmtDate(a.d)}</time><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p></article>`).join('');
-  const urg=store.get('announcements',[]).find(a=>a.urgent&&sessionStorage.getItem('sv27u')!==a.id);
+  const urg=LA.find(a=>a.urgent&&sessionStorage.getItem('sv27u')!==a.id);
   $('#urgent').classList.toggle('on',!!urg); document.body.classList.toggle('has-urgent',!!urg);
   if(urg){ $('#urgentT').textContent='⚑ '+urg.t+' — '+urg.b; $('#urgentX').onclick=()=>{sessionStorage.setItem('sv27u',urg.id);renderAnns()}; }
-  $('#bell').classList.toggle('has',store.get('announcements',[]).length>0); }
+  $('#bell').classList.toggle('has',LA.length>0); }
 renderAnns(); renderSchedule();
 
 /* ======================================================================
    gallery (draggable rail + lightbox)
    ====================================================================== */
-const GAL=[['tall','58% 36%','230%','Temple gopuram'],['','88% 56%','330%','Nandi & lamp'],['wide','40% 56%','250%','Pongal pot & leaves'],['','12% 48%','290%','Village huts'],['tall','50% 50%','105%','Full emblem'],['','6% 42%','320%','Sugarcane'],['','58% 62%','360%','Hibiscus'],['wide','50% 20%','190%','Sunrise & bunting']];
+const GAL=[['tall','61% 15%','230%','Temple gopuram'],['','79% 50%','330%','Nandi & lamp'],['wide','45% 50%','250%','Pongal pot & leaves'],['','13% 44%','290%','Village huts'],['tall','50% 50%','105%','Full emblem'],['','2% 24%','320%','Sugarcane'],['','67% 64%','360%','Hibiscus'],['wide','50% 9%','190%','Sunrise']];
 $('#rail').innerHTML=GAL.map(([c,pos,size,cap],i)=>`<button class="gi ${c} mask" style="--d:${i*70}ms" data-g="${i}" aria-label="View: ${cap}"><span class="im" style="background-position:${pos};background-size:${size}"></span><span class="cap">Concept · ${cap}</span></button>`).join(''); watch();
 (function drag(){ const r=$('#rail'); let down=false,sx=0,sl=0,moved=0;
   r.addEventListener('pointerdown',e=>{ if(e.pointerType==='touch')return; down=true;moved=0;sx=e.clientX;sl=r.scrollLeft;r.classList.add('drag') });
@@ -1233,135 +1248,169 @@ $('#wave').innerHTML=Array.from({length:60},(_,k)=>`<i style="--k:${k%17}"></i>`
    modal helpers + registration
    ====================================================================== */
 const mstack=[];
-function openM(sel){ const m=$(sel); if(m.classList.contains('open'))return; m.classList.add('open'); mstack.push(sel); lock(); setTimeout(()=>{const f=$('input,select,button.btn',m); f&&f.focus({preventScroll:true})},350); }
+function openM(sel){ closeMenu(); const m=$(sel); if(m.classList.contains('open'))return; m.classList.add('open'); mstack.push(sel); lock(); setTimeout(()=>{const f=$('input,select,button.btn',m); f&&f.focus({preventScroll:true})},350); }
 function closeM(sel){ const m=$(sel); if(!m.classList.contains('open'))return; m.classList.remove('open'); const i=mstack.indexOf(sel); if(i>-1)mstack.splice(i,1); unlock(); if(location.hash.startsWith('#event=')||location.hash.startsWith('#register'))history.replaceState(null,'',location.pathname); }
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('[data-close]')) closeM('#'+m.id); }));
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&mstack.length) closeM(mstack[mstack.length-1]); });
-const rgF=$('#rgF');
-$('select[name=dept]',rgF).innerHTML='<option value="">Select department</option>'+DEPTS.map(d=>`<option value="${d.id}">${d.ab} — ${d.fn}</option>`).join('');
-$('select[name=event]',rgF).innerHTML='<option value="">Select event</option>'+Object.entries(CAT).filter(([k])=>k!=='cultural').map(([k,l])=>`<optgroup label="${l}">${EVENTS.filter(e=>e.cat===k).map(e=>`<option value="${e.id}">${e.name}</option>`).join('')}</optgroup>`).join('');
-rgF.addEventListener('change',e=>{ if(e.target.name==='type') $('#teamL').hidden=e.target.value!=='Team'; });
-function openReg(id){ if(id&&evById(id)&&evById(id).form){ window.open(evById(id).form,'_blank','noopener'); return; } $('#rgP').classList.remove('done'); rgF.reset(); $('#teamL').hidden=true; $('#rgE').textContent=''; if(id){ $('select[name=event]',rgF).value=id; if(evById(id).cat==='sports'){ rgF.type.value='Team'; $('#teamL').hidden=false; } } closeMenu(); openM('#rgM'); }
-document.addEventListener('click',e=>{ if(e.target.closest('[data-reg]')){ if(extLink(CFG.links.register)) window.open(CFG.links.register,'_blank','noopener'); else openReg(); } });
-let lastReg=null;
-rgF.addEventListener('submit',e=>{ e.preventDefault(); const f=new FormData(rgF); const v=Object.fromEntries(f); const err=$('#rgE');
-  v.name=(v.name||'').trim(); v.roll=(v.roll||'').trim().toUpperCase(); v.team=(v.team||'').trim();
-  if(!v.name||!v.roll||!v.dept||!v.event){ err.textContent='Please fill in every required field.'; return; }
-  if(v.name.length<2||!/^[A-Z0-9._\-\/ ]{5,30}$/.test(v.roll)){ err.textContent='Please enter a valid name and college roll number.'; return; }
-  if(v.type==='Team'&&!v.team){ err.textContent='Please add your team members.'; return; }
-  const regs=store.get('registrations',[]); if(regs.some(r=>r.roll===v.roll&&r.event===v.event)){ err.textContent='This roll number is already registered for this event.'; return; }
-  const rec={id:'SRV27-'+Math.random().toString(36).slice(2,8).toUpperCase(),name:v.name,roll:v.roll,dept:v.dept,event:v.event,type:v.type,team:v.team,status:'Pending',at:Date.now()};
-  regs.push(rec); store.set('registrations',regs); lastReg=rec; renderFacts();
-  $('#cId').textContent=rec.id; $('#cTxt').textContent=`${rec.name} · ${dept(rec.dept).ab} · ${evById(rec.event).name} (${rec.type})`; $('#rgP').classList.add('done'); });
-$('#cDl').onclick=()=>{ const r=lastReg; if(!r)return; dl(`${r.id}.txt`,`SARVAM 2027 — Registration confirmation\n(Prototype record — not an official ticket)\n\nConfirmation ID: ${r.id}\nName: ${r.name}\nRoll number: ${r.roll}\nDepartment: ${dept(r.dept).ab}\nEvent: ${evById(r.event).name}\nType: ${r.type}\n${r.team?'Team:\n'+r.team+'\n':''}Status: Pending approval\nSubmitted: ${new Date(r.at).toLocaleString()}\n`); };
+addEventListener('keydown',e=>{ if(e.key!=='Escape')return; if(mstack.length) closeM(mstack[mstack.length-1]); else if(mm.classList.contains('open')){ closeMenu(); burger.focus(); } });
+/* registration: every event links to its official form (opens in a new tab) */
+function openReg(id){ const e=evById(id); if(e&&extLink(e.form)){ window.open(e.form,'_blank','noopener'); return; }
+  toast(e?`Registration for ${e.name} opens soon — the form link will be added here.`:'Registration opens soon.'); }
+function openGeneralReg(){ closeMenu(); if(extLink(CFG.links.register)) window.open(CFG.links.register,'_blank','noopener'); else goTo('#allEvents'); }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-reg]')) openGeneralReg(); });
 
 /* ======================================================================
-   organizer control center (prototype — roles enforced in UI only;
-   Firebase Auth + Firestore rules will enforce them on the backend)
+   organiser control center (#admin). Sign-in is Firebase Auth; what each
+   account may change is enforced by firestore.rules, not by this page.
    ====================================================================== */
-const ROLES={super:'Super Admin',event:'Event Coordinator',score:'Score Coordinator',approver:'Faculty Approver'};
-const CAN={
-  regs:r=>r==='super'||r==='event', submit:r=>r==='super'||r==='score', publish:r=>r==='super'||r==='approver',
-  content:r=>r==='super', };
-const adm={role:sessionStorage.getItem('sv27role')||'super',tab:'overview',ev:'balloon',msg:null,draft:{}};
-const audit=m=>{ const a=store.get('audit',[]); a.unshift({t:Date.now(),role:ROLES[adm.role],m}); store.set('audit',a.slice(0,200)); };
-const csv=rows=>rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n');
-function resultItems(){ return [...EVENTS.filter(e=>e.cat!=='cultural').map(e=>({id:e.id,name:e.name,type:'rank',cat:e.cat})),{id:'attire',name:'Department attire (max 20)',type:'score'},{id:'audience',name:'Audience participation (max 20)',type:'score'}]; }
-function renderAdmin(){
-  const A=$('#admin'); const R=store.get('results',{}), regs=store.get('registrations',[]);
-  const tabs=[['overview','Overview'],['regs','Registrations'],['scores','Scores & results'],['ann','Announcements'],['awards','Trophies'],['settings','Settings'],['audit','Audit log']];
-  let body='';
-  const msg=adm.msg?`<div class="msg ${adm.msg[0]}">${esc(adm.msg[1])}</div>`:'';
-  if(adm.tab==='overview'){ const pubN=Object.values(R).filter(r=>r.status==='published').length, pend=Object.values(R).filter(r=>r.status==='pending').length;
-    body=`<div class="cards4"><div><b>${EVENTS.length}</b>Events</div><div><b>${DEPTS.length}</b>Departments</div><div><b>${regs.length}</b>Registrations</div><div><b>${pubN}</b>Published results</div><div><b>${pend}</b>Awaiting approval</div></div>
-    <h3>Score publication workflow</h3><p>Select event → enter placements → validate &amp; calculate points → authorised approval → publish result → live leaderboard updates on every open device.</p>
-    <p style="margin-top:.6rem;opacity:.75">Prototype notice: data lives in this browser only. Roles below are enforced in the interface; Firebase will enforce them on the backend.</p>`; }
-  if(adm.tab==='regs'){ const can=CAN.regs(adm.role);
-    body=can?`<p style="margin-bottom:.8rem"><button class="bt" data-a="csv">Export CSV</button></p><div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Roll</th><th>Dept</th><th>Event</th><th>Type</th><th>Status</th><th></th></tr></thead><tbody>${regs.length?regs.map(r=>`<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${esc(r.roll)}</td><td>${dept(r.dept).ab}</td><td>${esc(evById(r.event).name)}</td><td>${r.type}</td><td>${r.status}</td><td>${r.status==='Pending'?`<button class="bt g" data-a="appr" data-id="${r.id}">Approve</button><button class="bt r" data-a="rej" data-id="${r.id}">Reject</button>`:''}</td></tr>`).join(''):'<tr><td colspan="8">No registrations yet.</td></tr>'}</tbody></table></div>`:`<p>Your role (${ROLES[adm.role]}) cannot view private registrations.</p>`; }
-  if(adm.tab==='scores'){ const items=resultItems(), it=items.find(x=>x.id===adm.ev)||items[0]; const r=R[it.id]; const st=r?r.status:'none'; const data=adm.draft[it.id]||(r?r.data:{});
-    const locked=st==='published'||st==='pending';
-    body=`${msg}<div class="grid2"><label>Event / category<select data-a="selEv">${items.map(x=>`<option value="${x.id}" ${x.id===it.id?'selected':''}>${x.name}${R[x.id]?' — '+R[x.id].status:''}</option>`).join('')}</select></label><div>Status: <b>${st==='none'?'No result yet':st}</b></div></div><h3>${esc(it.name)}</h3>
-    ${it.cat==='sports'?'<p class="msg bad">Sports points are not finalised — placements are recorded but do not count toward totals.</p>':''}
-    ${DEPTS.map(d=>`<div class="score-r"><b style="color:${d.c}">${d.ab}</b>${it.type==='rank'?`<select data-d="${d.id}" ${locked?'disabled':''}><option value="">— select —</option>${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${data[d.id]==n?'selected':''}>Position ${n}${it.cat==='fun'||it.cat==='trad'?' ('+pointsFor({cat:it.cat},n)+' pts)':''}</option>`).join('')}<option value="0" ${data[d.id]==='0'||data[d.id]===0?'selected':''}>Absent (0)</option></select>`:`<input type="number" min="0" max="20" step="1" data-d="${d.id}" value="${data[d.id]??''}" ${locked?'disabled':''}>`}</div>`).join('')}
-    <p style="margin-top:.8rem"><button class="bt o" data-a="validate" ${locked?'disabled':''}>Validate</button>
-    <button class="bt" data-a="submit" ${!CAN.submit(adm.role)||locked?'disabled':''}>Submit for approval</button>
-    <button class="bt g" data-a="publish" ${!CAN.publish(adm.role)||st!=='pending'?'disabled':''}>Approve &amp; publish</button>
-    <button class="bt r" data-a="unpub" ${!CAN.publish(adm.role)||st==='none'||!r?'disabled':''}>${st==='pending'?'Reject / withdraw':'Unpublish'}</button></p>
-    ${r&&r.history&&r.history.length?`<h3>Correction history</h3><ul>${r.history.slice(0,6).map(h=>`<li>${new Date(h.t).toLocaleString()} — ${esc(h.m)}</li>`).join('')}</ul>`:''}`; }
-  if(adm.tab==='ann'){ const L=store.get('announcements',[]);
-    body=CAN.content(adm.role)?`${msg}<form id="annF" class="grid2"><label>Title<input name="t" required></label><label>Message<input name="b" required></label><label><span><input type="checkbox" name="u" style="width:auto"> Urgent (shows at top of site)</span></label><button class="bt" type="submit">Publish</button></form>
-    <h3>Published</h3><ul>${L.map((a,i)=>`<li style="margin:.4rem 0">${a.urgent?'⚑ ':''}<b>${esc(a.t)}</b> — ${esc(a.b)} <button class="bt r" data-a="delAnn" data-i="${i}">Delete</button></li>`).join('')||'<li>Nothing yet.</li>'}</ul>`:'<p>Only a Super Admin can publish announcements.</p>'; }
-  if(adm.tab==='awards'){ const W=store.get('awards',{});
-    body=CAN.content(adm.role)?AWARDS.map((a,i)=>`<div class="score-r"><b>${a}</b><select data-aw="${i}"><option value="">To be announced</option>${DEPTS.map(d=>`<option value="${d.id}" ${W[i]===d.id?'selected':''}>${d.ab}</option>`).join('')}</select></div>`).join('')+'<p style="opacity:.7;margin-top:.5rem">Only set winners once results are verified.</p>':'<p>Only a Super Admin can announce winners.</p>'; }
-  if(adm.tab==='settings'){ const s=settings();
-    body=CAN.content(adm.role)?`${msg}<div class="grid2"><label>Main Pongal celebration<input type="datetime-local" id="sMain" value="${s.mainDate||''}"></label><label>DJ Night<input type="datetime-local" id="sDj" value="${s.djDate||''}"></label><button class="bt" data-a="saveSet">Save dates</button></div>
-    <h3>Prototype data</h3><p><button class="bt o" data-a="demo">Load demo data</button> <button class="bt r" data-a="clearRes">Clear all results</button> <button class="bt r" data-a="clearReg">Clear registrations</button> <button class="bt r" data-a="clearHype">Reset hype counter</button></p><p style="opacity:.7">Demo data fills the leaderboard with random placements and is clearly labelled “Demo data” on the public site.</p>`:'<p>Only a Super Admin can change settings.</p>'; }
-  if(adm.tab==='audit'){ const L=store.get('audit',[]); body=`<div class="tw"><table><thead><tr><th>When</th><th>Role</th><th>Action</th></tr></thead><tbody>${L.map(a=>`<tr><td>${new Date(a.t).toLocaleString()}</td><td>${a.role}</td><td>${esc(a.m)}</td></tr>`).join('')||'<tr><td colspan="3">No activity yet.</td></tr>'}</tbody></table></div>`; }
-  A.innerHTML=`<div class="adm-top"><div style="display:flex;gap:.8rem;align-items:center"><img src="assets/logo-2k27b.png" alt="SARVAM 2K27"><b>Organizer control center</b></div>
-    <div style="display:flex;gap:.6rem;align-items:center"><label style="font-size:.8rem">Signed in as <select id="roleSel">${Object.entries(ROLES).map(([k,l])=>`<option value="${k}" ${k===adm.role?'selected':''}>${l}</option>`).join('')}</select></label><button class="bt o" style="color:var(--ivory);border-color:var(--ivory)" data-a="exit">Back to site</button></div></div>
-    <div class="adm-tabs">${tabs.map(([k,l])=>`<button class="${adm.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div class="adm-b">${adm.tab!=='scores'&&adm.tab!=='ann'&&adm.tab!=='settings'?msg:''}${body}</div>`;
-}
-function setMsg(k,t){ adm.msg=[k,t]; renderAdmin(); }
-function validate(it){ const d=adm.draft[it.id]||{}; const vals=DEPTS.map(x=>d[x.id]); if(vals.some(v=>v===undefined||v===''||v===null)) return 'Fill in every department.';
-  if(it.type==='rank'){ const pos=vals.filter(v=>+v>0).map(Number); if(new Set(pos).size!==pos.length) return 'Duplicate placements are not allowed.'; }
-  else if(vals.some(v=>isNaN(+v)||+v<0||+v>20||!Number.isInteger(+v))) return 'Scores must be whole numbers from 0 to 20.'; return null; }
+let live=null;   // the js/live.js module, once loaded
+const adm={user:undefined,tab:'scores',ev:EVENTS[0].id,msg:null,draft:null,dirty:false,busy:false,log:null,admins:null,watching:false,offline:false};
 const adminEl=$('#admin');
+const ROLE_NAME={super:'Organiser',coord:'Coordinator'};
+const LOG_NAME={score:'Scores saved','announcement-add':'Announcement added','announcement-delete':'Announcement deleted',award:'Trophies updated',dates:'Dates changed','admin-add':'Admin added','admin-remove':'Admin removed','hype-correct':'Hype count corrected'};
+const errMsg=e=>{ const c=(e&&e.code)||'';
+  if(c.includes('permission-denied')) return 'Not allowed — this account is not (or no longer) an admin. Nothing was saved.';
+  if(c.includes('resource-exhausted')) return 'Today’s free limit is used up — try again after 1:30 PM IST. Nothing was saved.';
+  if(c.includes('unavailable')||c.includes('network')) return 'No connection — nothing was saved. Check the internet and try again.';
+  if(/invalid-credential|wrong-password|user-not-found|invalid-email|missing-password/.test(c)) return 'Wrong email or password.';
+  if(c.includes('too-many-requests')) return 'Too many attempts — wait a few minutes and try again.';
+  return 'Something went wrong'+(c?' ('+c+')':'')+'. Nothing was saved.'; };
+const when=t=>t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'—';
+const brief=v=>{ if(v==null) return '—'; if(typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>dept(k))) return DEPTS.filter(d=>d.id in v).map(d=>`${d.ab} ${fmtPts(v[d.id])}`).join(', ')||'all 0';
+  const s=JSON.stringify(v); return s.length>140?s.slice(0,140)+'…':s; };
+function setMsg(kind,t){ adm.msg=[kind,t]; renderAdmin(); }
+async function run(fn,okText){
+  if(adm.busy) return; adm.busy=true; adm.msg=['ok','Saving…']; renderAdmin();
+  const slow=setTimeout(()=>{ if(adm.busy){ adm.msg=['bad','Still saving… check the internet connection and keep this page open.']; renderAdmin(); } },8000);
+  try{ await fn(); clearTimeout(slow); adm.busy=false; setMsg('ok',okText); }
+  catch(e){ clearTimeout(slow); adm.busy=false; console.warn(e); setMsg('bad',errMsg(e)); }
+}
+function scoresTab(msg){
+  const items=scoreItems(), it=items.find(x=>x.id===adm.ev)||items[0], cur=(LIVE.scores||{})[it.id]||{}, d=adm.draft||cur;
+  const groups=[...Object.entries(CAT),['attire','Attire'],['audience','Audience']];
+  return `${msg}<div class="grid2"><label>Event / category<select data-a="selEv">${groups.map(([g,l])=>`<optgroup label="${l}">${items.filter(x=>x.cat===g).map(x=>`<option value="${x.id}" ${x.id===it.id?'selected':''}>${esc(x.name)}${itemDone(x.id)?' ✓':''}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <div style="font-size:.85rem">${itemDone(it.id)?'✓ Results for this event are live.':'No results entered for this event yet.'}<br>Last change on the site: ${when(LIVE.updatedAt)}${LIVE.updatedBy?' by '+esc(LIVE.updatedBy):''}</div></div>
+    <h3>${esc(it.name)} — points per department</h3>
+    <p style="opacity:.75;font-size:.85rem">Type the points each department earned (decimals and minus allowed, −1000 to 1000). Blank = 0. Saving publishes to the live leaderboard immediately.</p>
+    ${DEPTS.map(x=>`<div class="score-r"><b style="color:${x.c}">${x.ab}</b><input type="number" inputmode="decimal" step="any" min="-1000" max="1000" data-d="${x.id}" value="${esc(d[x.id]??'')}" aria-label="${x.ab} points"></div>`).join('')}
+    <p style="margin-top:.8rem"><button class="bt g" data-a="saveScore" ${adm.busy?'disabled':''}>Save &amp; publish</button>
+    <span id="admDirty" ${adm.dirty?'':'hidden'}><button class="bt o" data-a="discard">Discard changes</button> <span style="font-size:.8rem;color:var(--terra)">Unsaved changes</span></span></p>`;
+}
+function annTab(msg){ const L=LIVE.announcements||[];
+  return `${msg}<form id="annF" class="grid2"><label>Title<input name="t" required maxlength="120"></label><label>Message<input name="b" required maxlength="500"></label><label><span><input type="checkbox" name="u" style="width:auto"> Urgent (banner at the top of the site)</span></label><button class="bt" type="submit" ${adm.busy?'disabled':''}>Publish</button></form>
+    <h3>Published</h3><ul>${L.map(a=>`<li style="margin:.4rem 0">${a.urgent?'⚑ ':''}<b>${esc(a.t)}</b> — ${esc(a.b)} <small>(${esc(a.d)})</small> <button class="bt r" data-a="delAnn" data-id="${esc(a.id)}">Delete</button></li>`).join('')||'<li>Nothing yet.</li>'}</ul>
+    <p style="opacity:.7;font-size:.85rem">The two standing notices on the site are part of the page itself and are not listed here.</p>`; }
+function awardsTab(msg){ const W=LIVE.awards||{};
+  return msg+AWARDS.map((a,i)=>`<div class="score-r"><b>${a}</b><select data-aw="${i}" ${adm.busy?'disabled':''}><option value="">To be announced</option>${DEPTS.map(d=>`<option value="${d.id}" ${W[i]===d.id?'selected':''}>${d.ab}</option>`).join('')}</select></div>`).join('')+'<p style="opacity:.7;margin-top:.5rem">Each change publishes immediately. Only set winners once results are final.</p>'; }
+function datesTab(msg){ const s=settings();
+  return `${msg}<div class="grid2"><label>Main Pongal celebration<input type="datetime-local" id="sMain" value="${esc(s.mainDate||'')}"></label><label>DJ Night<input type="datetime-local" id="sDj" value="${esc(s.djDate||'')}"></label><button class="bt" data-a="saveDates" ${adm.busy?'disabled':''}>Save dates</button></div><p style="opacity:.7;font-size:.85rem">Leave a date empty to show “Date to be announced”.</p>`; }
+function logTab(msg){
+  if(adm.log===null){ adm.log='loading'; live.getLog(100).then(l=>{adm.log=l;renderAdmin()}).catch(e=>{adm.log=[];setMsg('bad',errMsg(e))}); }
+  const L=Array.isArray(adm.log)?adm.log:[];
+  return `${msg}<p style="margin-bottom:.6rem"><button class="bt o" data-a="logRefresh">Refresh</button> <span style="font-size:.8rem;opacity:.7">Last 100 changes. Entries can never be edited or deleted.</span></p>
+    <div class="tw"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Item</th><th>Before</th><th>After</th></tr></thead><tbody>${adm.log==='loading'?'<tr><td colspan="6">Loading…</td></tr>':L.map(a=>`<tr><td>${when(a.at)}</td><td>${esc(a.name)}</td><td>${esc(LOG_NAME[a.action]||a.action)}</td><td>${esc(a.item)}</td><td>${esc(brief(a.before))}</td><td>${esc(brief(a.after))}</td></tr>`).join('')||'<tr><td colspan="6">No changes yet.</td></tr>'}</tbody></table></div>`; }
+function orgTab(msg){
+  if(adm.admins===null){ adm.admins='loading'; live.getAdmins().then(l=>{adm.admins=l;renderAdmin()}).catch(e=>{adm.admins=[];setMsg('bad',errMsg(e))}); }
+  const L=Array.isArray(adm.admins)?adm.admins:[];
+  return `${msg}<h3>Admins</h3><div class="tw"><table><thead><tr><th>Name</th><th>Role</th><th>User ID</th><th></th></tr></thead><tbody>${adm.admins==='loading'?'<tr><td colspan="4">Loading…</td></tr>':L.map(a=>`<tr><td>${esc(a.name)}</td><td>${ROLE_NAME[a.role]||esc(a.role)}</td><td><code style="user-select:all;font-size:.75rem">${esc(a.uid)}</code></td><td>${a.uid===adm.user.uid?'(you)':`<button class="bt r" data-a="rmAdmin" data-uid="${esc(a.uid)}" data-name="${esc(a.name)}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>
+    <p style="font-size:.85rem;opacity:.8;margin:.6rem 0">To add a coordinator: create their login in Firebase console → Authentication → Add user, copy its <b>User UID</b>, then add it here. (If they sign in before being added, this panel shows them their ID.)</p>
+    <form id="addAdminF" class="grid2"><label>User UID<input name="uid" required pattern="[A-Za-z0-9]{6,128}"></label><label>Name<input name="name" required maxlength="60"></label><label>Role<select name="role"><option value="coord">Coordinator — scores, announcements, trophies, dates</option><option value="super">Organiser — everything + admins</option></select></label><button class="bt" type="submit" ${adm.busy?'disabled':''}>Add admin</button></form>
+    <h3>Correct the hype count</h3><p style="font-size:.85rem;opacity:.8">Only if something went wrong. Current: ${HYPE.total} total. The total becomes the sum of the numbers below.</p>
+    ${DEPTS.map(d=>`<div class="score-r"><b style="color:${d.c}">${d.ab}</b><input type="number" min="0" step="1" data-hy="${d.id}" value="${HYPE.dept[d.id]||0}"></div>`).join('')}
+    <p><button class="bt r" data-a="setHype" ${adm.busy?'disabled':''}>Set hype count</button></p>`; }
+function renderAdmin(){
+  const u=adm.user, ok=u&&u.role, msg=adm.msg?`<div class="msg ${adm.msg[0]}" role="status">${esc(adm.msg[1])}</div>`:'';
+  const ivory='style="color:var(--ivory);border-color:var(--ivory)"';
+  let body;
+  if(!LIVE_ON) body='<p>Live data is not switched on yet. Paste the Firebase web config into <code>CFG.firebase</code> in index.html — see SETUP.md.</p>';
+  else if(adm.offline) body='<p>Could not load the live system (no internet, or it is blocked on this network). Reload the page to try again.</p>';
+  else if(u===undefined) body='<p>Checking sign-in…</p>';
+  else if(u===null) body=`${msg}<h3>Sign in</h3><form id="loginF" class="grid2" style="max-width:28rem"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="pass" type="password" autocomplete="current-password" required></label><button class="bt" type="submit" ${adm.busy?'disabled':''}>Sign in</button></form>`;
+  else if(!ok) body=`${msg}<p>Signed in as <b>${esc(u.email)}</b>, but this account is not an admin${u.error?' (or the check failed: '+esc(u.error)+')':''}.</p><p style="margin:.6rem 0">Send this ID to the organiser so they can add you:</p><p><code style="user-select:all;font-size:1rem">${esc(u.uid)}</code></p><p style="margin-top:.8rem"><button class="bt o" data-a="signout">Sign out</button></p>`;
+  else body=({scores:scoresTab,ann:annTab,awards:awardsTab,dates:datesTab,log:logTab,org:orgTab}[adm.tab]||scoresTab)(msg);
+  const tabs=ok?[['scores','Scores'],['ann','Announcements'],['awards','Trophies'],['dates','Dates'],['log','Change log'],...(u.role==='super'?[['org','Admins & hype']]:[])]:[];
+  adminEl.innerHTML=`<div class="adm-top"><div style="display:flex;gap:.8rem;align-items:center"><img src="assets/logo-2027.webp" alt="SARVAM 2027"><b>Organiser control center</b></div>
+    <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">${ok?`<span style="font-size:.8rem">${esc(u.name)} · ${ROLE_NAME[u.role]}</span><button class="bt o" ${ivory} data-a="signout">Sign out</button>`:''}<button class="bt o" ${ivory} data-a="exit">Back to site</button></div></div>
+    ${tabs.length?`<div class="adm-tabs">${tabs.map(([t,l])=>`<button class="${adm.tab===t?'on':''}" data-tab="${t}">${l}</button>`).join('')}</div>`:''}<div class="adm-b">${body}</div>`;
+}
+const leaveDraft=()=>!adm.dirty||confirm('Discard the unsaved score changes?');
 adminEl.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab]'); if(t){adm.tab=t.dataset.tab;adm.msg=null;renderAdmin();return}
-  const b=e.target.closest('[data-a]'); if(!b)return; const a=b.dataset.a; const items=resultItems(); const it=items.find(x=>x.id===adm.ev)||items[0]; const R=store.get('results',{});
-  if(a==='exit'){ location.hash=''; closeAdmin(); }
-  else if(a==='csv'){ const regs=store.get('registrations',[]); dl('sarvam2027-registrations.csv',csv([['ID','Name','Roll','Department','Event','Type','Team','Status','Submitted'],...regs.map(r=>[r.id,r.name,r.roll,dept(r.dept).ab,evById(r.event).name,r.type,r.team,r.status,new Date(r.at).toISOString()])]),'text/csv'); audit('Exported registrations CSV'); }
-  else if(a==='appr'||a==='rej'){ if(!CAN.regs(adm.role))return; const regs=store.get('registrations',[]); const r=regs.find(x=>x.id===b.dataset.id); if(r){r.status=a==='appr'?'Approved':'Rejected';store.set('registrations',regs);audit(`${r.status} registration ${r.id}`);} renderAdmin(); }
-  else if(a==='validate'){ const m=validate(it); if(m)setMsg('bad',m); else { const d=adm.draft[it.id]; let txt='Valid. '; if(it.type==='rank'&&(it.cat==='fun'||it.cat==='trad')) txt+=DEPTS.map(x=>`${x.ab}: ${pointsFor({cat:it.cat},d[x.id])}`).join(' · '); setMsg('ok',txt); } }
-  else if(a==='submit'){ if(!CAN.submit(adm.role))return; const m=validate(it); if(m){setMsg('bad',m);return} const prev=R[it.id]; R[it.id]={status:'pending',data:{...adm.draft[it.id]},history:[...(prev?prev.history||[]:[]),{t:Date.now(),m:`Submitted by ${ROLES[adm.role]}`}]}; store.set('results',R); audit(`Submitted result: ${it.name}`); setMsg('ok','Submitted for approval.'); }
-  else if(a==='publish'){ if(!CAN.publish(adm.role))return; const r=R[it.id]; if(!r||r.status!=='pending')return; r.status='published'; r.history.push({t:Date.now(),m:`Published by ${ROLES[adm.role]}`}); store.set('results',R); store.set('updated',Date.now()); audit(`Published result: ${it.name}`); setMsg('ok','Published — leaderboard updated.'); refreshAll(); }
-  else if(a==='unpub'){ if(!CAN.publish(adm.role))return; const r=R[it.id]; if(!r)return; adm.draft[it.id]={...r.data}; r.status='draft'; r.history.push({t:Date.now(),m:`Unpublished/withdrawn by ${ROLES[adm.role]}`}); store.set('results',R); store.set('updated',Date.now()); audit(`Unpublished result: ${it.name}`); setMsg('ok','Moved back to draft for correction.'); refreshAll(); }
-  else if(a==='delAnn'){ const L=store.get('announcements',[]); L.splice(+b.dataset.i,1); store.set('announcements',L); audit('Deleted announcement'); renderAnns(); renderAdmin(); }
-  else if(a==='saveSet'){ const s=settings(); s.mainDate=$('#sMain').value||null; s.djDate=$('#sDj').value||null; store.set('settings',s); audit('Updated festival dates'); setMsg('ok','Dates saved.'); refreshAll(); }
-  else if(a==='demo'){ const R2={}; EVENTS.filter(e=>e.cat==='fun'||e.cat==='trad').forEach(ev=>{ const o=DEPTS.map(d=>d.id).sort(()=>Math.random()-.5),data={}; o.forEach((d,i)=>data[d]=i+1); R2[ev.id]={status:'published',data,history:[{t:Date.now(),m:'Demo data'}]}; });
-    ['attire','audience'].forEach(k=>{const data={};DEPTS.forEach(d=>data[d.id]=8+Math.floor(Math.random()*13));R2[k]={status:'published',data,history:[{t:Date.now(),m:'Demo data'}]}});
-    store.set('results',R2); const s=settings(); s.demo=true; store.set('settings',s); store.set('updated',Date.now()); audit('Loaded demo data'); setMsg('ok','Demo data loaded.'); refreshAll(); }
-  else if(a==='clearRes'){ if(confirm('Clear ALL results?')){ store.set('results',{}); const s=settings(); s.demo=false; store.set('settings',s); store.set('updated',null); audit('Cleared all results'); prevRank={}; shown={}; setMsg('ok','Results cleared.'); refreshAll(); } }
-  else if(a==='clearHype'){ if(confirm('Reset the hype counter?')){ store.set('hype',{count:0,dept:{}}); store.set('hyped',false); store.set('hypeAt',0); audit('Reset hype counter'); setMsg('ok','Hype counter reset.'); refreshAll(); } }
-  else if(a==='clearReg'){ if(confirm('Delete all registrations?')){ store.set('registrations',[]); audit('Cleared registrations'); setMsg('ok','Registrations cleared.'); refreshAll(); } }
+  const t=e.target.closest('[data-tab]'); if(t){ if(!leaveDraft())return; adm.tab=t.dataset.tab; adm.msg=null; adm.draft=null; adm.dirty=false; if(t.dataset.tab==='log')adm.log=null; if(t.dataset.tab==='org')adm.admins=null; renderAdmin(); return; }
+  const b=e.target.closest('[data-a]'); if(!b||b.tagName==='SELECT') return; const a=b.dataset.a;
+  if(a==='exit'){ if(!leaveDraft())return; adm.draft=null; adm.dirty=false; history.replaceState(null,'',location.pathname+location.search); closeAdmin(); }
+  else if(a==='signout'){ if(!leaveDraft())return; adm.draft=null; adm.dirty=false; adm.msg=null; live.signOut(); }
+  else if(a==='discard'){ adm.draft=null; adm.dirty=false; adm.msg=null; renderAdmin(); }
+  else if(a==='saveScore'){ const items=scoreItems(), it=items.find(x=>x.id===adm.ev)||items[0], src=adm.draft||(LIVE.scores||{})[it.id]||{}, vals={};
+    for(const x of DEPTS){ const raw=String(src[x.id]??'').trim(), v=raw===''?0:Number(raw);
+      if(!Number.isFinite(v)||v<-1000||v>1000) return setMsg('bad',`${x.ab}: enter a number between −1000 and 1000 (use a dot for decimals).`); vals[x.id]=v; }
+    const before=(LIVE.scores||{})[it.id]||null;
+    run(async()=>{ await live.saveScore(it.id,vals,it.name,before); adm.draft=null; adm.dirty=false; },`Saved — ${it.name} is now live on the leaderboard.`); }
+  else if(a==='delAnn'){ const L=LIVE.announcements||[], x=L.find(n=>n.id===b.dataset.id); if(!x||!confirm(`Delete the announcement “${x.t}”?`))return;
+    run(()=>live.saveField('announcements',L.filter(n=>n.id!==x.id),'announcement-delete',x),'Announcement deleted.'); }
+  else if(a==='saveDates'){ const s={mainDate:$('#sMain').value||null,djDate:$('#sDj').value||null};
+    run(()=>live.saveField('settings',s,'dates',LIVE.settings||null),'Dates saved.'); }
+  else if(a==='logRefresh'){ adm.log=null; renderAdmin(); }
+  else if(a==='rmAdmin'){ const {uid,name}=b.dataset; if(!confirm(`Remove ${name} as an admin? They will no longer be able to change anything.`))return;
+    run(async()=>{ await live.removeAdmin(uid,name); adm.admins=null; },`${name} removed.`); }
+  else if(a==='setHype'){ const dep={}; let total=0; for(const d of DEPTS){ const v=Number($(`[data-hy="${d.id}"]`,adminEl).value||0); if(!Number.isInteger(v)||v<0) return setMsg('bad',`${d.ab}: whole numbers of 0 or more only.`); if(v) dep[d.id]=v; total+=v; }
+    if(!confirm(`Set the hype count to ${total}? This overwrites the live count.`))return;
+    run(()=>live.setHype({total,dept:dep},HYPE),'Hype count updated (visitors see it within 30 seconds).'); }
 });
-adminEl.addEventListener('change',e=>{
-  const t=e.target; if(t.id==='roleSel'){adm.role=t.value;sessionStorage.setItem('sv27role',t.value);adm.msg=null;renderAdmin();return}
-  if(t.dataset.a==='selEv'){adm.ev=t.value;adm.msg=null;renderAdmin();return}
-  if(t.dataset.d){ (adm.draft[adm.ev]??={})[t.dataset.d]=t.value; adm.msg=null; }
-  if(t.dataset.aw!==undefined&&CAN.content(adm.role)){ const W=store.get('awards',{}); if(t.value)W[t.dataset.aw]=t.value; else delete W[t.dataset.aw]; store.set('awards',W); audit(`Award "${AWARDS[t.dataset.aw]}" → ${t.value||'TBA'}`); renderAwards(); renderDepts(computeScores()); }
+adminEl.addEventListener('input',e=>{ const t=e.target; if(t.dataset.d){ adm.draft??={...((LIVE.scores||{})[adm.ev]||{})}; adm.draft[t.dataset.d]=t.validity.badInput?'invalid':t.value; adm.dirty=true; const u=$('#admDirty',adminEl); u&&(u.hidden=false); } });
+adminEl.addEventListener('change',e=>{ const t=e.target;
+  if(t.dataset.a==='selEv'){ if(!leaveDraft()){ t.value=adm.ev; return; } adm.ev=t.value; adm.draft=null; adm.dirty=false; adm.msg=null; renderAdmin(); return; }
+  if(t.dataset.aw!==undefined){ const W={...(LIVE.awards||{})}, before=LIVE.awards||null; if(t.value) W[t.dataset.aw]=t.value; else delete W[t.dataset.aw];
+    run(()=>live.saveField('awards',W,'award',before),`Trophy “${AWARDS[t.dataset.aw]}” updated.`); }
 });
-adminEl.addEventListener('submit',e=>{ if(e.target.id==='annF'){ e.preventDefault(); const f=new FormData(e.target); const L=store.get('announcements',[]); L.unshift({id:'a'+Date.now(),t:f.get('t'),b:f.get('b'),urgent:!!f.get('u'),d:new Date().toISOString().slice(0,10)}); store.set('announcements',L); audit('Published announcement'); renderAnns(); setMsg('ok','Announcement published.'); } });
-function openAdmin(){ renderAdmin(); adminEl.classList.add('open'); lock(); }
+adminEl.addEventListener('submit',async e=>{ e.preventDefault(); const f=new FormData(e.target);
+  if(e.target.id==='loginF'){ if(adm.busy)return; adm.busy=true; adm.msg=['ok','Signing in…']; renderAdmin();
+    try{ await live.signIn(String(f.get('email')).trim(),String(f.get('pass'))); adm.msg=null; }catch(err){ adm.msg=['bad',errMsg(err)]; } adm.busy=false; renderAdmin(); }
+  else if(e.target.id==='annF'){ const L=LIVE.announcements||[], n={id:'a'+Date.now(),t:String(f.get('t')).trim(),b:String(f.get('b')).trim(),urgent:!!f.get('u'),d:new Date().toISOString().slice(0,10)};
+    if(!n.t||!n.b) return setMsg('bad','Add a title and a message.');
+    run(()=>live.saveField('announcements',[n,...L].slice(0,50),'announcement-add',null),'Announcement published.'); }
+  else if(e.target.id==='addAdminF'){ const uid=String(f.get('uid')).trim(), name=String(f.get('name')).trim(), role=f.get('role');
+    run(async()=>{ await live.addAdmin(uid,name,role); adm.admins=null; },`${name} added as ${ROLE_NAME[role]}.`); }
+});
+function watchAdmin(){ if(adm.watching||!LIVE_ON) return; adm.watching=true;
+  liveReady.then(m=>{ if(!m){ adm.offline=true; renderAdmin(); return; }
+    m.onAdmin(u=>{ adm.user=u; adm.log=null; adm.admins=null; adm.busy=false; if(u&&u.role) adm.msg=null; if(adminEl.classList.contains('open')) renderAdmin(); }); }); }
+function openAdmin(){ watchAdmin(); renderAdmin(); if(!adminEl.classList.contains('open')){ adminEl.classList.add('open'); lock(); } }
 function closeAdmin(){ if(adminEl.classList.contains('open')){adminEl.classList.remove('open');unlock();} }
 
 /* ======================================================================
    JOIN THE HYPE — cards, voting counter, GSAP effects
    ====================================================================== */
 function toast(t){ let el=$('#toast'); if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)} el.textContent=t; el.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('on'),2600); }
-const extLink=u=>/^https?:\/\//i.test(u||'');
 if(extLink(CFG.links.volunteer)) $('#ftVol').href=CFG.links.volunteer; else $('#ftVol').parentNode.remove();
 if(!extLink(CFG.links.stall)) $('#stallSub').textContent='Form opening soon';
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-hy]'); if(!c)return; const k=c.dataset.hy;
-  if(k==='compete'){ extLink(CFG.links.register)?window.open(CFG.links.register,'_blank','noopener'):openReg(); }
+  if(k==='compete'){ openGeneralReg(); }
   else if(k==='stall'){ extLink(CFG.links.stall)?window.open(CFG.links.stall,'_blank','noopener'):toast('Stall registration opens soon — the official form link will be added here.'); }
   else if(k==='represent') goTo('#leaderboard'); else if(k==='celebrate') goTo('#dj'); });
 let hyDept=null;
 $('#hyD').innerHTML=DEPTS.map(d=>`<button type="button" data-hd="${d.id}" aria-pressed="false">${d.ab}</button>`).join('');
 $('#hbD').innerHTML=$('#hyD').innerHTML;
 [$('#hyD'),$('#hbD')].forEach(c=>c.addEventListener('click',e=>{ const b=e.target.closest('[data-hd]'); if(!b)return; hyDept=hyDept===b.dataset.hd?null:b.dataset.hd; $$('#hyD button,#hbD button').forEach(x=>{x.classList.toggle('on',x.dataset.hd===hyDept);x.setAttribute('aria-pressed',x.dataset.hd===hyDept)}); renderHype(); }));
-let hyShown=0;
+let hyShown=0, hyBusy=false;
+const voted=()=>store.get('voted','');
+function hyNote(mine){
+  if(mine) return 'Thank you! Your hype counted — one vote per device.';
+  if(!LIVE_ON) return 'Hype voting opens soon — stay tuned!';
+  if(NET.quota) return 'Voting is paused for today (free limit reached). It reopens at 1:30 PM IST.';
+  if(!NET.ok) return 'Can’t reach the hype counter right now — showing the last known count.';
+  return 'Be part of the biggest celebration on campus.'; }
+const HB_SLIM=matchMedia('(max-width:1099px)');   /* phones & tablets: hype box is a slim bar without department chips */
 function renderHype(){
-  const h={count:0,dept:{},...store.get('hype',{})}, mine=hyLeft()>0;
-  const n=$('#hyN'),from=hyShown; hyShown=h.count;
-  if(reduced||from===h.count) n.textContent=h.count.toLocaleString(); else { const t0=performance.now(); (function s(t){const p=clamp((t-t0)/700);n.textContent=Math.round(from+(h.count-from)*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(s)})(t0); }
-  const b=$('#hyBtn'); b.disabled=mine||!hyDept; b.textContent=mine?'You have voted ✓':hyDept?'Join the Hype':'Select your department';
-  { const bn=$('#hbN'),bb=$('#hbBtn'),bx=$('#hbar'); if(bn){ const was=bn.dataset.v===undefined?null:+bn.dataset.v; bn.textContent=h.count.toLocaleString(); bn.dataset.v=h.count; { const g=Math.floor(h.count/20)*20+20; $('#hbPts').textContent=h.count+' / '+g; } bb.disabled=mine||!hyDept; bb.textContent=mine?'You have voted ✓':hyDept?'Join the Hype':'Select your department'; $('#hbD').classList.toggle('off',mine); 
-    const M=[10,25,50,100,250,500,1000,2500,5000,10000,25000], pv=[...M].reverse().find(m=>m<=h.count)||0;
-    if(was!==null&&h.count>was){ const hit=M.some(m=>was<m&&h.count>=m); bn.classList.remove('bump'); void bn.offsetWidth; bn.classList.add('bump');
+  const h={total:+HYPE.total||0,dept:HYPE.dept||{}}, mine=!!voted();
+  const n=$('#hyN'),from=hyShown; hyShown=h.total;
+  if(reduced||from===h.total) n.textContent=h.total.toLocaleString(); else { const t0=performance.now(); (function s(t){const p=clamp((t-t0)/700);n.textContent=Math.round(from+(h.total-from)*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(s)})(t0); }
+  const label=mine?'You have voted ✓':hyBusy?'Counting your vote…':hyDept?'Join the Hype':'Select your department';
+  const b=$('#hyBtn'); b.disabled=mine||hyBusy||!hyDept; b.textContent=label; $('#hyD').classList.toggle('off',mine);
+  { const bn=$('#hbN'),bb=$('#hbBtn'); if(bn){ const was=bn.dataset.v===undefined?null:+bn.dataset.v; bn.textContent=h.total.toLocaleString(); bn.dataset.v=h.total; { const g=Math.floor(h.total/20)*20+20; $('#hbPts').textContent=h.total+' / '+g; } const slim=HB_SLIM.matches&&!mine&&!hyBusy&&!hyDept; bb.disabled=mine||hyBusy||(!hyDept&&!slim); bb.textContent=slim?'Join the Hype':HB_SLIM.matches?(mine?'Voted ✓':hyBusy?'Counting…':label):label; $('#hbD').classList.toggle('off',mine);
+    const M=[10,25,50,100,250,500,1000,2500,5000,10000,25000], pv=[...M].reverse().find(m=>m<=h.total)||0;
+    if(was!==null&&h.total>was){ const hit=M.some(m=>was<m&&h.total>=m); bn.classList.remove('bump'); void bn.offsetWidth; bn.classList.add('bump');
       if(hit){ setTimeout(()=>{celebrate(true);toast('🏆 Milestone! '+pv.toLocaleString()+' people are hyped!')},hySelf?900:0); }
-      else if(!hySelf){ celebrate(false); toast('🔥 Someone just joined the hype!'); } } } }
-  $('#hyNote').textContent=mine?'Thank you! Your hype counted — each person can vote only once.':'Be part of the biggest celebration on campus.';
+      else if(!hySelf){ celebrate(false); toast(h.total-was>1?`🔥 ${h.total-was} more people just joined the hype!`:'🔥 Someone just joined the hype!'); } } } }
+  $('#hyNote').textContent=hyNote(mine);
   const mx=Math.max(1,...Object.values(h.dept)); $('#hyBars').innerHTML=[...DEPTS].sort((a,b)=>(h.dept[b.id]||0)-(h.dept[a.id]||0)||DEPTS.indexOf(a)-DEPTS.indexOf(b)).map((d,i)=>{ const v=h.dept[d.id]||0; return `<li class="${i===0&&v>0?'hy1':''}"><span class="rk">${i+1}</span><span class="nm">${d.ab}</span><i style="--c:${d.c==='#3b3f46'?'#9aa0ad':d.c};--w:${Math.round(v/mx*100)}%"></i><span>${v}</span></li>`}).join('');
   $('#hbNote').textContent=$('#hyNote').textContent;
 }
@@ -1371,17 +1420,26 @@ function celebrate(big){ confetti(); if(big){ setTimeout(confetti,350); setTimeo
   const bar=$('#hbar'); bar.classList.remove('pop'); void bar.offsetWidth; bar.classList.add('pop');
   if(!reduced){ const em=['🔥','🎉','🌾','🪔','✨','🎊','🥁']; const w=document.createElement('div'); w.innerHTML=Array.from({length:big?16:6},()=>`<span class="hfx" style="--x:${8+Math.random()*84}vw;--s:${1.4+Math.random()*1.4}rem;--t:${1.8+Math.random()*1.4}s;--dx:${(Math.random()-.5)*160}px;--r:${Math.random()*80-40}deg">${em[Math.random()*em.length|0]}</span>`).join(''); document.body.appendChild(w); setTimeout(()=>w.remove(),3600); } }
 let hySelf=false;
-const HY_GAP=120000;
-function hyLeft(){ return (+store.get('hypeAt',0)||0)>0?1:0; }
-function hyFmt(ms){ const t=Math.ceil(ms/1000); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
-function doHype(){ if(!hyDept){ toast('Please select your department first.'); return; } if(hyLeft()>0){ toast('You have already voted. Thanks for the hype!'); return; } const h={count:0,dept:{},...store.get('hype',{})}; h.count++; if(hyDept)h.dept[hyDept]=(h.dept[hyDept]||0)+1;
-  hySelf=true; store.set('hype',h); store.set('hypeAt',Date.now()); store.set('hypedDept',hyDept||'');  renderHype(); renderLB(); hySelf=false; const n=$('#hyN'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); celebrate(true); toast(hyDept?'🎉 You joined the hype for '+DEPTS.find(d=>d.id===hyDept).ab+'!':'🎉 You joined the hype! Pongalo Pongal!'); }
-let hyWas=hyLeft()>0; setInterval(()=>{ const c=hyLeft()>0; if(c||c!==hyWas){ renderHype(); } hyWas=c; },1000);
-$('#hyBtn').onclick=doHype; $('#hbBtn').onclick=doHype;
+async function doHype(){
+  if(voted()){ toast('You have already voted. Thanks for the hype!'); return; }
+  if(!hyDept){ toast('Please select your department first.'); return; }
+  if(hyBusy) return;
+  if(!LIVE_ON){ toast('Hype voting opens soon — stay tuned!'); return; }
+  hyBusy=true; renderHype();
+  const m=await liveReady; let r='error';
+  if(m){ store.set('anon',true); r=await m.vote(hyDept); }
+  hyBusy=false;
+  if(r==='ok'){ store.set('voted',hyDept); HYPE={total:(+HYPE.total||0)+1,dept:{...HYPE.dept,[hyDept]:(HYPE.dept[hyDept]||0)+1}}; store.set('hypeLive',HYPE);
+    hySelf=true; renderHype(); hySelf=false; const n=$('#hyN'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); celebrate(true); toast('🎉 You joined the hype for '+dept(hyDept).ab+'!'); }
+  else if(r==='already'){ store.set('voted',hyDept); renderHype(); toast('This device has already voted. Thanks for the hype!'); }
+  else if(r==='busy'){ renderHype(); toast('Lots of people are voting from this network right now — please try again in a few minutes (or on mobile data).'); }
+  else { renderHype(); toast(r==='quota'?'Voting is paused for today (free limit reached). It reopens at 1:30 PM IST.':'Couldn’t record your vote — check your connection and try again.'); }
+}
+$('#hyBtn').onclick=doHype; $('#hbBtn').onclick=()=>{ if(HB_SLIM.matches&&!hyDept&&!voted()){ goTo('#hype'); return; } doHype(); };
+HB_SLIM.addEventListener('change',()=>renderHype());
 { const hb=$('#hbar'); hb.classList.remove('mini'); const hero=$('#home'); const upd=()=>hb.classList.toggle('away',scrollY<hero.offsetHeight*.6); upd(); addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); try{localStorage.removeItem('sarvam27.hbmin')}catch(e){}
   hb.addEventListener('click',e=>{ if(e.target.closest('#hbBtn,#hbD')) return; if(e.target.closest('.hbc')) goTo('#hype'); });
   }
-renderHype();
 /* GSAP scroll effects (falls back to the built-in reveals if the CDN is unavailable) */
 (function hypeFx(){
   const sec=$('#hype'); if(!window.gsap||!window.ScrollTrigger||reduced) return;
@@ -1435,11 +1493,24 @@ renderHype();
 })();
 
 /* ======================================================================
-   hash routes: #admin  #register=<id>  #event=<id>
+   live data boot — js/live.js loads in the background; the page never
+   waits for it, and keeps showing the cached copy if it can't load.
+   ====================================================================== */
+function onLive(d){ LIVE={...EMPTY_LIVE,...(d||{})}; store.set('live',LIVE); NET.started=true; refreshAll(); }
+function onHype(h){ HYPE={total:+h.total||0,dept:{...(h.dept||{})}}; store.set('hypeLive',HYPE); renderHype(); }
+function onStatus(s){ const before=NET.ok+'|'+NET.quota; NET={...NET,...s}; if(before!==NET.ok+'|'+NET.quota){ renderLB(); renderHype(); } }
+const liveReady=LIVE_ON?import('./js/live.js').then(m=>{ live=m; m.init(CFG.firebase,{onLive,onHype,onStatus}); return m; })
+  .catch(e=>{ console.warn('Live data unavailable — showing the last known results.',e); onStatus({ok:false,quota:false}); return null; }):Promise.resolve(null);
+/* a browser that voted before but lost its local flag: ask Firestore (only if it ever signed in) */
+if(LIVE_ON&&!voted()&&store.get('anon',false)) liveReady.then(m=>m&&m.hasVoted()).then(d=>{ if(d){ store.set('voted',d); renderHype(); } }).catch(()=>{});
+renderLB(); renderHype();
+
+/* ======================================================================
+   hash routes: #admin  #event=<id>  (#register=<id> opens the event card)
    ====================================================================== */
 function route(){ const h=location.hash;
   if(h==='#admin') openAdmin(); else closeAdmin();
-  if(h.startsWith('#register=')){ const id=h.split('=')[1]; if(evById(id)) openReg(id); }
+  if(h.startsWith('#register=')){ const id=h.split('=')[1]; if(evById(id)) openEvent(id); }
   if(h.startsWith('#event=')){ const id=h.split('=')[1]; if(evById(id)) openEvent(id); } }
 addEventListener('hashchange',route); setTimeout(route,400);
 </script>
