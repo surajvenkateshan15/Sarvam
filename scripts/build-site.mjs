@@ -15,8 +15,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'site');
 const FILES = [
   'js/live.js',
-  'assets/emblem-v4.webp',
-  'assets/logo-2027.webp',
+  'assets/emblem-v5.webp',
+  'assets/logo-2k27.webp',
   'assets/pot-harvest.webp',
   'assets/favicon.png',
   'assets/share.jpg',

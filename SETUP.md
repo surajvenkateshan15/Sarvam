@@ -67,7 +67,7 @@ The site lives at **https://intranet.ch.amrita.edu/sarvam27/**. The SSH user's h
    - The server must send `.webp` images and `.js` files with their proper types (`image/webp`, `text/javascript`). Some older servers don't know `.webp`.
    - `index.html` should not be cached for long (it changes when we update dates or events). Images can be cached.
    - The site loads fonts and scripts from `fonts.googleapis.com`, `fonts.gstatic.com`, `cdn.jsdelivr.net`, `unpkg.com` and `www.gstatic.com`, and talks to `firestore.googleapis.com`, `identitytoolkit.googleapis.com` and `securetoken.googleapis.com`. If the campus network or a security policy blocks outside sites, these must be allowed, or live results and voting won't work on campus Wi-Fi.
-4. Once it's live, open `https://<address>/assets/emblem-v4.webp` directly: you should see the emblem. Then add the address under **Authorized domains** (step 6) if you haven't, then repeat the checks in step 7 on the real address, on a phone using campus Wi-Fi **and** on mobile data.
+4. Once it's live, open `https://<address>/assets/emblem-v5.webp` directly: you should see the emblem. Then add the address under **Authorized domains** (step 6) if you haven't, then repeat the checks in step 7 on the real address, on a phone using campus Wi-Fi **and** on mobile data.
 
 **Updating later:** change `index.html` here, then repeat steps 1 and 2. Scores, announcements, trophies and dates never need an upload: change them in `#admin`.
 

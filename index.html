@@ -62,7 +62,7 @@ h2.t{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,3.6rem);li
 .kol *{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--ease) forwards;animation-delay:calc(var(--i,0)*.05s)}
 .kol .dt{fill:var(--gold);stroke:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:fade .5s .5s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
-.in-emb{grid-area:1/1;width:min(11rem,38vw);aspect-ratio:1;object-fit:cover;border-radius:50%;opacity:0;animation:fade .6s .5s forwards}
+.in-emb{grid-area:1/1;width:min(11rem,38vw);aspect-ratio:1;object-fit:contain;opacity:0;animation:fade .6s .5s forwards}
 .in-wm{width:min(26rem,78vw);opacity:0;transform:translateY(10px);animation:wm .7s 1s var(--ease) forwards;position:relative;overflow:hidden}
 .in-wm::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine .9s 1.3s ease forwards;mix-blend-mode:overlay}
 @keyframes wm{to{opacity:1;transform:none}}@keyframes shine{to{transform:translateX(120%)}}
@@ -150,7 +150,7 @@ body.ready .hero-art img{opacity:.26}
 .hc .campus img{height:2.4rem;width:auto;background:#fff;border-radius:.4rem;padding:.2rem}
 .wm-a{position:relative;display:block;width:min(36rem,86vw);margin:1rem 0 .6rem}
 .wm-a .hero-wm{display:block;width:100%;margin:0;animation:wmglow 3.2s ease-in-out infinite,wmfloat 5.5s ease-in-out infinite}
-.wm-a::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:url(assets/logo-2027.webp) center/100% 100% no-repeat;mask:url(assets/logo-2027.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) -150% 0/250% 100% no-repeat;mix-blend-mode:soft-light;animation:wmshine 4.2s ease-in-out 1.2s infinite}
+.wm-a::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:url(assets/logo-2k27.webp) center/100% 100% no-repeat;mask:url(assets/logo-2k27.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) -150% 0/250% 100% no-repeat;mix-blend-mode:soft-light;animation:wmshine 4.2s ease-in-out 1.2s infinite}
 @keyframes wmshine{0%{background-position:-150% 0}60%,100%{background-position:150% 0}}
 @keyframes wmfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-.4deg)}}
 @keyframes wmglow{0%,100%{filter:drop-shadow(0 12px 30px rgba(40,8,12,.5)) drop-shadow(0 0 0 rgba(255,190,90,0))}50%{filter:drop-shadow(0 12px 30px rgba(40,8,12,.5)) drop-shadow(0 0 18px rgba(255,190,90,.55))}}
@@ -180,7 +180,7 @@ section{position:relative}
 .about-art{position:relative;display:grid;place-items:center}
 .about-art .ring{position:absolute;inset:-4%;color:var(--gold);opacity:.55;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.about-art img{position:relative;width:min(26rem,100%);border-radius:50%;box-shadow:0 30px 60px -30px rgba(74,18,32,.55)}
+.about-art img{position:relative;width:min(26rem,100%);filter:drop-shadow(0 22px 26px rgba(74,18,32,.35))}
 .hi{font-family:var(--disp);font-size:clamp(1.5rem,3vw,2rem);color:var(--terra);margin:1rem 0 .4rem}
 .orn{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
 .orn .oi{width:1.7rem;height:1.7rem;color:var(--gold);flex:none}.orn .oi.big{width:2.8rem;height:2.8rem;color:var(--terra)}
@@ -227,6 +227,8 @@ section{position:relative}
 .ecard:hover{transform:translateY(-6px);box-shadow:0 26px 40px -24px rgba(74,18,32,.7)}
 .c-sports{background:linear-gradient(160deg,#8a2434,#4a1220)}
 .c-fun{background:linear-gradient(160deg,#cf6a37,#8f3a18)}
+.c-faculty{background:linear-gradient(160deg,#2f6470,#16323a)}
+.c-movie{background:linear-gradient(160deg,#5a1410,#160606)}
 .c-trad{background:linear-gradient(160deg,#42704b,#233b29)}
 .c-cultural{background:linear-gradient(160deg,#d3ab5a,#8d6a22);color:#2b1014}
 .ec-top{display:flex;justify-content:space-between;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
@@ -377,7 +379,7 @@ section{position:relative}
 .rail.drag{cursor:grabbing}
 .gi{position:relative;border-radius:1.2rem;overflow:hidden;background:var(--maroon);grid-row:span 1;color:#fff;text-align:left}
 .gi.tall{grid-row:span 2}.gi.wide{grid-column:span 2}
-.gi .im{position:absolute;inset:0;background-image:url(assets/emblem-v4.webp);background-repeat:no-repeat;transition:transform 1.2s var(--ease)}
+.gi .im{position:absolute;inset:0;background-image:url(assets/emblem-v5.webp);background-repeat:no-repeat;transition:transform 1.2s var(--ease)}
 .gi:hover .im{transform:scale(1.07)}
 .gi .cap{position:absolute;left:0;right:0;bottom:0;padding:1.5rem .9rem .7rem;font-size:.72rem;background:linear-gradient(transparent,rgba(30,6,12,.85))}
 .gal-note{margin-top:.8rem;font-size:.82rem;color:color-mix(in srgb,var(--ink) 65%,transparent)}
@@ -528,7 +530,7 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 .conf{display:none;text-align:center;gap:.7rem;justify-items:center}.mp.done .conf{display:grid}.mp.done .rf{display:none}
 .cid{font-family:var(--disp);font-size:1.8rem;color:var(--maroon);letter-spacing:.06em;padding:.4rem 1rem;border:2px dashed var(--gold);border-radius:.8rem}
 #lbx img,#lbx .big{max-width:min(92vw,70rem);max-height:84svh;border-radius:1rem}
-#lbx .big{width:min(80vw,40rem);aspect-ratio:1;background-image:url(assets/emblem-v4.webp);background-repeat:no-repeat}
+#lbx .big{width:min(80vw,40rem);aspect-ratio:1;background-image:url(assets/emblem-v5.webp);background-repeat:no-repeat}
 #lbx{background:rgba(16,13,18,.92)}#lbx .mx{background:#fff;color:#000;z-index:2}
 
 /* admin */
@@ -590,15 +592,15 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 
 <div id="intro" role="presentation">
   <div class="st">
-    <div class="in-stack"><svg class="kol" viewBox="0 0 200 200" id="kolIntro" aria-hidden="true"></svg><img class="in-emb" src="assets/emblem-v4.webp" alt=""></div>
-    <img class="in-wm" src="assets/logo-2027.webp" alt="SARVAM 2027">
+    <div class="in-stack"><svg class="kol" viewBox="0 0 200 200" id="kolIntro" aria-hidden="true"></svg><img class="in-emb" src="assets/emblem-v5.webp" alt=""></div>
+    <img class="in-wm" src="assets/logo-2k27.webp" alt="SARVAM 2027">
   </div>
   <button class="in-skip" id="skip">Skip intro</button>
 </div>
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="lg" href="#home" aria-label="SARVAM 2027 home"><img src="assets/logo-2027.webp" alt="SARVAM 2027"></a>
+    <a class="lg" href="#home" aria-label="SARVAM 2027 home"><img src="assets/logo-2k27.webp" alt="SARVAM 2027"></a>
     <ul id="navL"></ul>
     <div class="nav-r">
       <a class="bell" id="bell" href="#announcements" aria-label="Announcements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></a>
@@ -616,12 +618,12 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
   <div class="ly" data-sp=".28" id="lyMt"></div>
   <div class="ly" data-sp=".42" id="lyTm"></div>
   <div class="ly" data-sp=".58" id="lyFd"></div>
-  <div class="ly hero-art"><img src="assets/emblem-v4.webp" alt="SARVAM 2027 emblem: a temple gopuram, Pongal pot, sugarcane and a decorated cow" fetchpriority="high"></div>
+  <div class="ly hero-art"><img src="assets/emblem-v5.webp" alt="SARVAM 2027 emblem: a temple gopuram, Pongal pot, sugarcane and a decorated cow" fetchpriority="high"></div>
   <div class="ly" data-sp=".78" id="lyCn"></div>
   <div class="hc">
     <div class="hc-t">
     <p class="campus rv" style="--d:100ms"><span id="campLogo"></span><span>Amrita Vishwa Vidyapeetham</span><span aria-hidden="true">•</span><span>Chennai Campus</span></p>
-    <div class="wm-a rv" style="--d:200ms;--y:20px"><img class="hero-wm" src="assets/logo-2027.webp" alt="SARVAM 2027"></div>
+    <div class="wm-a rv" style="--d:200ms;--y:20px"><img class="hero-wm" src="assets/logo-2k27.webp" alt="SARVAM 2027"></div>
     <p class="tag rv" style="--d:300ms">Rooted in Tradition. United in Celebration.</p>
     <p class="tag-ta ta rv" style="--d:380ms">Pongalo Pongal!</p>
     <p class="date-line rv" style="--d:450ms" id="dateLine">Date to be announced</p>
@@ -642,7 +644,7 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 <section id="about" class="sec"><div class="wrap about">
   <div class="about-art rv">
     <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><use href="#kolam"/></svg>
-    <img class="mask" src="assets/emblem-v4.webp" alt="SARVAM 2027 emblem: a temple gopuram, Pongal pot, sugarcane and a decorated cow" loading="lazy">
+    <img class="mask" src="assets/emblem-v5.webp" alt="SARVAM 2027 emblem: a temple gopuram, Pongal pot, sugarcane and a decorated cow" loading="lazy">
   </div>
   <div>
     <span class="eyebrow rv">About SARVAM</span>
@@ -808,7 +810,7 @@ form.f{display:grid;gap:.9rem;margin-top:1rem}
 
 <footer id="contact"><div class="wrap">
   <div class="ft-g">
-    <div><img class="ft-wm" src="assets/logo-2027.webp" alt="SARVAM 2027">
+    <div><img class="ft-wm" src="assets/logo-2k27.webp" alt="SARVAM 2027">
       <div class="ft-camp"><span id="ftLogo"></span><b>Amrita Vishwa Vidyapeetham</b><br>Chennai Campus<br><span style="opacity:.75">Event coordinators and phone numbers are listed on each event.</span></div></div>
     <div><h4>Explore</h4><ul id="ftQ"></ul></div>
     <div><h4>Festival</h4><ul><li><a href="#events">Events</a></li><li><a href="#leaderboard">Leaderboard</a></li><li><a href="#dj">DJ Night</a></li><li><a href="#announcements">Announcements</a></li><li><a id="ftVol" href="#contact" target="_blank" rel="noopener noreferrer">Volunteer with us ↗</a></li></ul></div>
@@ -862,7 +864,8 @@ const DEPTS = [
   {id:'rai',ab:'RAI',fn:'Robotics and Artificial Intelligence',c:'#7a3fb5',dress:'Purple / Violet'},
   {id:'cys',ab:'CYS',fn:'Cyber Security',c:'#2f5bd0',dress:'Blue'}];
 const onDark=c=>({'#8c1d2f':'#d0506a','#7a3fb5':'#a873dd','#2f5bd0':'#6c90f0'}[c]||c);   // lighter version for bars on dark panels
-const CAT = {sports:'Sports',fun:'Fun Games',trad:'Traditional',cultural:'Cultural'};
+/* only the categories in SCORE_CATS give department points; faculty games and the movie don't */
+const CAT = {sports:'Sports',fun:'Student Games',faculty:'Faculty Games',trad:'Traditional',cultural:'Cultural',movie:'Movie'};
 /* form = official registration link (opens in a new tab) · contacts = [name, phone] · team = team size · extra = [label, url] more forms */
 const EVENTS = [
   {id:'volleyball',cat:'sports',name:'Volleyball',start:'2026-12-21T15:45',end:'18:30',venue:'Volleyball Court',team:'6 players per team',desc:'Inter-department volleyball matches.',form:'https://forms.cloud.microsoft/r/dLbYuDyN0F',contacts:[['Rathish', '88254 98968'], ['Hrithik', '82483 70046']]},
@@ -872,18 +875,32 @@ const EVENTS = [
   {id:'basketballg',cat:'sports',name:'Basketball (Girls)',start:'2026-12-30T15:45',end:'18:30',venue:'Old Basketball Court',team:'5 to 8 players per team',desc:'Inter-department basketball matches for girls.',form:'https://forms.cloud.microsoft/r/UY2eNtRNiW',contacts:[['Niharika', '72074 65591']]},
   {id:'basketballb',cat:'sports',name:'Basketball (Boys)',start:'2026-12-30T15:45',end:'18:30',venue:'Old Basketball Court',team:'5 to 8 players per team',desc:'Inter-department basketball matches for boys.',form:'https://forms.cloud.microsoft/r/AArdj1FFCA',contacts:[['Sanjay', '93441 34628'], ['Suraj', '63748 08659']]},
   {id:'cricket',cat:'sports',name:'Cricket',start:'2027-01-01T09:45',end:'18:30',venue:'Cricket Ground',desc:'Cricket tournament with cash prizes for winners and runners-up.',team:'As per tournament rules',form:'https://forms.office.com/r/URgDgN90P1',contacts:[['Yuga', '99948 44484'], ['Yokesh', '70100 43165'], ['Pradeep', '82205 94537']]},
-  {id:'balloon',cat:'fun',name:'Balloon Balance Race',desc:'A fun-game race of balance and nerve.'},
-  {id:'sponge',cat:'fun',name:'Sponge Water Relay',desc:'A team relay passing water with sponges.'},
-  {id:'vadai',cat:'fun',name:'Vadai Galatta',desc:'Seated foam-ring target game — a safe twist on the classic.'},
-  {id:'football',cat:'fun',name:'Football Bowling',desc:'Bowl the pins down with a football.'},
-  {id:'biscuit',cat:'fun',name:'Biscuit Face Challenge',desc:'Move the biscuit across your face — no eating required.'},
-  {id:'lemon',cat:'fun',name:'Lemon in the Spoon',desc:'Balance a lemon on a spoon and race to the finish line without dropping it.'},
+  {id:'balloonhoop',cat:'fun',name:'Balloon Hoop Balance',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'biscuit',cat:'fun',name:'Biscuit Challenge',desc:'Move the biscuit across your face — no eating required.'},
   {id:'sack',cat:'fun',name:'Sack Race',desc:'Hop to the finish line inside a sack — the classic festival race.'},
-  {id:'bridgecup',cat:'fun',name:'Bridge Cup',desc:'A team fun game of skill and teamwork with cups.'},
+  {id:'tugofwar',cat:'fun',name:'Tug of War',start:'2027-01-04T00:00',nt:1,desc:'Test your strength, grip and team spirit.',team:'7–12 members',form:'https://forms.office.com/r/GyuiSeAVkS'},
+  {id:'pullme',cat:'fun',name:'Pull Me Along',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'cupball',cat:'fun',name:'Cup and Ball',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'cupstack',cat:'fun',name:'Cup Stacking',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'sponge',cat:'fun',name:'Sponge Wars',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'balloonburst',cat:'fun',name:'Balloon Burst',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'ironarms',cat:'fun',name:'Iron Arms',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'spinrun',cat:'fun',name:'Spin and Run',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'impossible',cat:'fun',name:'Impossible Path',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'fac-sponge',cat:'faculty',name:'Sponge Wars',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-cuppyramid',cat:'faculty',name:'Cup Pyramid',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-musicalchairs',cat:'faculty',name:'Musical Chairs',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-lemon',cat:'faculty',name:'Lemon and Spoon',desc:'Balance a lemon on a spoon and race to the finish line without dropping it.'},
+  {id:'fac-tugofwar',cat:'faculty',name:'Tug of War',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-chairrelay',cat:'faculty',name:'Chair Relay',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-dialogue',cat:'faculty',name:'Guess the Dialogue',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-balloonhoop',cat:'faculty',name:'Balloon Hoop Balance',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-balloonbasket',cat:'faculty',name:'Balloon in the Basketball',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-basketball',cat:'faculty',name:'Basket the Ball',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'movie',cat:'movie',name:'Movie Night — Pushpa 2: The Rule',start:'2026-12-28T16:30',end:'19:30',venue:'Auditorium Hall',desc:'Thaggede Le! A special SARVAM screening of Pushpa 2: The Rule.',form:'https://www.theticket9.com/event/sarvam-movie-night-pushpa-2',ticket:'₹99 (regular ₹149) with coupon code SARVAM4YOU'},
   {id:'kolam',cat:'trad',name:'Kolam',desc:'The traditional floor art of Tamil Nadu, designed department by department.'},
   {id:'uriyadi',cat:'trad',name:'Uriyadi',desc:'The pot-breaking festival game, run with a safe target format.'},
   {id:'pongal',cat:'trad',name:'Pongal Making',start:'2027-01-05T08:30',desc:'Cook the festival dish together — faculty-supervised.',form:'https://forms.office.com/r/RQ6qHMdWqj'},
-  {id:'tugofwar',cat:'trad',name:'Tug of War',start:'2027-01-04T00:00',nt:1,desc:'Test your strength, grip and team spirit.',team:'7–12 members',form:'https://forms.office.com/r/GyuiSeAVkS'},
   {id:'cultural',cat:'cultural',name:'Dance, Music & more',desc:'Be part of SARVAM Culturals — dance, singing, instrumental and more.',form:'https://forms.office.com/r/2XMi4f5Yep',contacts:[['Nithyanandan','+91 93453 83566'],['Nandini','+91 81256 37006']],extra:[['Register now and be part of the celebration — New Year Cultural Performances, 31 Dec (Dance · Singing · Instrumental · open to all students)','https://forms.office.com/r/2jLhKuGNvt'],['New Year Celebration — 31 Dec, 8:30 PM – 12:20 AM (entry form)','https://forms.office.com/r/vr99HLkAWK?origin=lprLink']]}
 ];
 const FEATURED = ['volleyball','kabaddi','basketballg','kolam','uriyadi','pongal'];
@@ -921,7 +938,7 @@ const fmtT=e=>e.nt?'Time to be announced':e.end?fmtTime(e.start)+' to '+fmtTime(
 const fmtTime=iso=>new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 function evStatus(e){ if(e.status) return e.status; if(!e.start) return 'Upcoming'; const t=+new Date(e.start),t2=e.end?+new Date(e.start.slice(0,11)+e.end):t+4*36e5,n=Date.now(); return n<t?'Upcoming':n<t2?'Ongoing':'Completed'; }
 const stCls={Upcoming:'up',Ongoing:'og',Completed:'cp',Postponed:'pp',Cancelled:'cn'};
-const ptsLabel=e=>{ const m=(LIVE.scores||{})[e.id]; return m&&Object.values(m).some(v=>+v)?'Results out':'Counts to overall'; };
+const ptsLabel=e=>{ if(e.cat==='faculty') return 'For faculty'; if(e.cat==='movie') return 'Special screening'; const m=(LIVE.scores||{})[e.id]; return m&&Object.values(m).some(v=>+v)?'Results out':'Counts to overall'; };
 
 /* ======================================================================
    scroll engine
@@ -1096,7 +1113,7 @@ renderEvents(); watch();
 $('#evChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]'); if(b){evFilter=b.dataset.f;renderEvents()}});
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-ev]'); if(c) openEvent(c.dataset.ev); });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-ev]')){e.preventDefault();openEvent(e.target.dataset.ev)} });
-const COLS={sports:'linear-gradient(160deg,#8a2434,#4a1220)',fun:'linear-gradient(160deg,#cf6a37,#8f3a18)',trad:'linear-gradient(160deg,#42704b,#233b29)',cultural:'linear-gradient(160deg,#d3ab5a,#8d6a22)'};
+const COLS={sports:'linear-gradient(160deg,#8a2434,#4a1220)',fun:'linear-gradient(160deg,#cf6a37,#8f3a18)',faculty:'linear-gradient(160deg,#2f6470,#16323a)',movie:'linear-gradient(160deg,#5a1410,#160606)',trad:'linear-gradient(160deg,#42704b,#233b29)',cultural:'linear-gradient(160deg,#d3ab5a,#8d6a22)'};
 const T7='Teams arriving late for their scheduled match will be disqualified.', DISC='All players must maintain discipline and sportsmanship throughout the tournament.';
 const RULES={
  volleyball:['Each team must consist of 6 players.','All matches will follow a knockout format.',T7,"The umpire's decision will be final and binding.",DISC],
@@ -1110,12 +1127,12 @@ const RULES={
 let curEv=null;
 function openEvent(id){ const e=evById(id); if(!e)return; curEv=e;
   $('#evCat').textContent=CAT[e.cat]; $('#evT').textContent=e.name; $('#evD').textContent=e.desc;
-  $('#evP').style.background=COLS[e.cat]; $('#evP').innerHTML=`<svg viewBox="0 0 200 200"><use href="#potico"/></svg><span>Official poster coming soon</span>`;
+  $('#evP').style.background=COLS[e.cat]; $('#evP').innerHTML=`<svg viewBox="0 0 200 200"><use href="#potico"/></svg><span>${e.cat==='movie'?'Movie screening':'Official poster coming soon'}</span>`;
   const row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`; const tba='To be announced';
   const contactHtml=e=>(e.contacts?e.contacts.map(([n,t])=>`${esc(n)} — <a href="tel:${t.replace(/[^+\d]/g,'')}">${esc(t)}</a>`).join('<br>'):'Event coordinators listed on the registration form')+(e.extra?'<br><br>'+e.extra.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>`).join('<br>'):'');
-  $('#evDl').innerHTML=row('Date',e.start?fmtDate(e.start):tba)+row('Time',e.start?(e.nt?tba:e.end?fmtT(e):fmtTime(e.start)+' onwards'):tba)+row('Venue',esc(e.venue||tba))+row('Points',ptsLabel(e))+row('Team size',esc(e.team||tba))+row('Eligibility','Amrita Chennai students')+row('Deadline',tba)+row('Contact',contactHtml(e))+row('Status',e.start?evStatus(e):'Upcoming');
+  $('#evDl').innerHTML=row('Date',e.start?fmtDate(e.start):tba)+row('Time',e.start?(e.nt?tba:e.end?fmtT(e):fmtTime(e.start)+' onwards'):tba)+row('Venue',esc(e.venue||tba))+(e.cat==='movie'?row('Ticket',esc(e.ticket)):(e.cat==='faculty'?'':row('Points',ptsLabel(e)))+row('Team size',esc(e.team||tba))+row('Eligibility',e.cat==='faculty'?'Amrita Chennai faculty':'Amrita Chennai students')+row('Deadline',tba)+row('Contact',contactHtml(e)))+row('Status',e.start?evStatus(e):'Upcoming');
   { const r=RULES[e.id]; $('#evRules').hidden=!r; $('#evRl').innerHTML=r?r.map(x=>'<li>'+esc(x)+'</li>').join(''):''; }
-  { const rb=$('#evReg'), has=extLink(e.form); rb.style.display=e.cat==='cultural'&&!has?'none':''; rb.disabled=!has; rb.textContent=has?'Register for this event':'Registration opens soon'; }
+  { const rb=$('#evReg'), has=extLink(e.form); rb.style.display=(e.cat==='cultural'&&!has)||(e.cat==='movie'&&evStatus(e)==='Completed')?'none':''; rb.disabled=!has; rb.textContent=has?(e.cat==='movie'?'Book tickets':'Register for this event'):'Registration opens soon'; }
   openM('#evM'); history.replaceState(null,'','#event='+id); }
 $('#evReg').onclick=()=>openReg(curEv.id);
 $('#evLink').onclick=()=>{ const u=location.origin+location.pathname+'#event='+curEv.id; navigator.clipboard&&navigator.clipboard.writeText(u); $('#evLink').textContent='Event link copied'; setTimeout(()=>$('#evLink').textContent='Copy link',1800); };
@@ -1136,15 +1153,16 @@ $('#evLink').onclick=()=>{ const u=location.origin+location.pathname+'#event='+c
    schedule
    ====================================================================== */
 let scFilter='all';
-const SC_CHIPS=[['all','All'],['sports','Sports'],['fun','Fun Games'],['trad','Traditional'],['celebration','Celebration']];
+const SC_CHIPS=[['all','All'],['sports','Sports'],['fun','Student Games'],['faculty','Faculty Games'],['trad','Traditional'],['celebration','Celebration']];
 function renderSchedule(){
   $('#scChips').innerHTML=SC_CHIPS.map(([k,l])=>`<button class="chip ${scFilter===k?'on':''}" data-s="${k}" aria-pressed="${scFilter===k}">${l}</button>`).join('');
   const s=settings(), items=[];
-  EVENTS.filter(e=>e.start).forEach(e=>items.push({t:+new Date(e.start),cat:e.cat,name:e.name,when:`${fmtDate(e.start)} · ${e.nt?'time TBA':e.end?fmtT(e):fmtTime(e.start)+' onwards'}`,venue:e.venue||'Venue to be announced',st:evStatus(e),ev:e}));
+  EVENTS.filter(e=>e.start).forEach(e=>items.push({t:+new Date(e.start),cat:e.cat==='movie'?'celebration':e.cat,name:e.name,when:`${fmtDate(e.start)} · ${e.nt?'time TBA':e.end?fmtT(e):fmtTime(e.start)+' onwards'}`,venue:e.venue||'Venue to be announced',st:evStatus(e),ev:e}));
   const dj=s.djDate?+new Date(s.djDate):9e15;
   items.push({t:dj,cat:'celebration',name:'Night Life — DJ Night with MJ Merwin',when:s.djDate?`${fmtDate(s.djDate)} · ${fmtTime(s.djDate)}${s.djDate===CFG.djDate?' to '+fmtTime(CFG.djEnd):' onwards'}`:'Date to be announced',venue:'Cricket Ground',st:djOver()?'Completed':Date.now()>=dj?'Ongoing':'Upcoming'});
   items.sort((a,b)=>a.t-b.t);
-  items.push({t:9e15,cat:'fun',name:'Fun games',when:'Date & time to be announced',venue:'Venue to be announced',st:'Upcoming'});
+  items.push({t:9e15,cat:'fun',name:'Student games',when:'Date & time to be announced',venue:'Venue to be announced',st:'Upcoming'});
+  items.push({t:9e15,cat:'faculty',name:'Faculty games',when:'Date & time to be announced',venue:'Venue to be announced',st:'Upcoming'});
   items.push({t:9e15,cat:'trad',name:'Traditional events',when:'Date & time to be announced',venue:'Venue to be announced',st:'Upcoming'});
   items.push({t:9e15,cat:'celebration',name:'Main Pongal celebration',when:s.mainDate?(CFG.mainEnd?new Date(s.mainDate).getDate()+' – '+fmtDate(CFG.mainEnd):fmtDate(s.mainDate)+' · '+fmtTime(s.mainDate)):'Date to be announced',venue:'Chennai Campus',st:'Upcoming'});
   $('#tlItems').innerHTML=items.filter(i=>scFilter==='all'||i.cat===scFilter).map((i,k)=>`<div class="ti rv ${i.st==='Completed'?'done':i.st==='Ongoing'?'live':''}" style="--d:${k*50}ms"><span class="when">${i.when}</span><h3>${esc(i.name)}</h3>
@@ -1163,14 +1181,14 @@ function dl(name,text,type='text/plain'){ const a=document.createElement('a'); a
    scoring + leaderboard (points are typed in by admins; every category counts)
    ====================================================================== */
 const SCORE_CATS=['sports','fun','trad','cultural','attire','audience'];
-const scoreItems=()=>[...EVENTS.map(e=>({id:e.id,name:e.name,cat:e.cat})),{id:'attire',name:'Department attire',cat:'attire'},{id:'audience',name:'Audience participation',cat:'audience'}];
+const scoreItems=()=>[...EVENTS.filter(e=>SCORE_CATS.includes(e.cat)).map(e=>({id:e.id,name:e.name,cat:e.cat})),{id:'attire',name:'Department attire',cat:'attire'},{id:'audience',name:'Audience participation',cat:'audience'}];
 const itemDone=id=>{ const m=(LIVE.scores||{})[id]; return !!m&&Object.values(m).some(v=>+v); };
 function computeScores(){
   const per={}; DEPTS.forEach(d=>per[d.id]=Object.fromEntries(SCORE_CATS.map(c=>[c,0])));
   const S=LIVE.scores||{}; scoreItems().forEach(it=>{ const m=S[it.id]; if(m) DEPTS.forEach(d=>{ per[d.id][it.cat]+=+m[d.id]||0; }); });
   return per;
 }
-const LB_CATS=[['overall','Overall'],['sports','Sports'],['fun','Fun Games'],['trad','Traditional'],['cultural','Cultural'],['attire','Attire'],['audience','Audience']];
+const LB_CATS=[['overall','Overall'],['sports','Sports'],['fun','Student Games'],['trad','Traditional'],['cultural','Cultural'],['attire','Attire'],['audience','Audience']];
 const catVal=(s,c)=>Math.round((c==='overall'?SCORE_CATS.reduce((a,k)=>a+s[k],0):s[c])*100)/100;
 const hasResults=()=>scoreItems().some(it=>itemDone(it.id));
 function netNote(){
@@ -1298,7 +1316,7 @@ async function run(fn,okText){
 }
 function scoresTab(msg){
   const items=scoreItems(), it=items.find(x=>x.id===adm.ev)||items[0], cur=(LIVE.scores||{})[it.id]||{}, d=adm.draft||cur;
-  const groups=[...Object.entries(CAT),['attire','Attire'],['audience','Audience']];
+  const groups=[...Object.entries(CAT).filter(([k])=>SCORE_CATS.includes(k)),['attire','Attire'],['audience','Audience']];
   return `${msg}<div class="grid2"><label>Event / category<select data-a="selEv">${groups.map(([g,l])=>`<optgroup label="${l}">${items.filter(x=>x.cat===g).map(x=>`<option value="${x.id}" ${x.id===it.id?'selected':''}>${esc(x.name)}${itemDone(x.id)?' ✓':''}</option>`).join('')}</optgroup>`).join('')}</select></label>
     <div style="font-size:.85rem">${itemDone(it.id)?'✓ Results for this event are live.':'No results entered for this event yet.'}<br>Last change on the site: ${when(LIVE.updatedAt)}${LIVE.updatedBy?' by '+esc(LIVE.updatedBy):''}</div></div>
     <h3>${esc(it.name)} — points per department</h3>
@@ -1340,7 +1358,7 @@ function renderAdmin(){
   else if(!ok) body=`${msg}<p>Signed in as <b>${esc(u.email)}</b>, but this account is not an admin${u.error?' (or the check failed: '+esc(u.error)+')':''}.</p><p style="margin:.6rem 0">Send this ID to the organiser so they can add you:</p><p><code style="user-select:all;font-size:1rem">${esc(u.uid)}</code></p><p style="margin-top:.8rem"><button class="bt o" data-a="signout">Sign out</button></p>`;
   else body=({scores:scoresTab,ann:annTab,awards:awardsTab,dates:datesTab,log:logTab,org:orgTab}[adm.tab]||scoresTab)(msg);
   const tabs=ok?[['scores','Scores'],['ann','Announcements'],['awards','Trophies'],['dates','Dates'],['log','Change log'],...(u.role==='super'?[['org','Admins & hype']]:[])]:[];
-  adminEl.innerHTML=`<div class="adm-top"><div style="display:flex;gap:.8rem;align-items:center"><img src="assets/logo-2027.webp" alt="SARVAM 2027"><b>Organiser control center</b></div>
+  adminEl.innerHTML=`<div class="adm-top"><div style="display:flex;gap:.8rem;align-items:center"><img src="assets/logo-2k27.webp" alt="SARVAM 2027"><b>Organiser control center</b></div>
     <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">${ok?`<span style="font-size:.8rem">${esc(u.name)} · ${ROLE_NAME[u.role]}</span><button class="bt o" ${ivory} data-a="signout">Sign out</button>`:''}<button class="bt o" ${ivory} data-a="exit">Back to site</button></div></div>
     ${tabs.length?`<div class="adm-tabs">${tabs.map(([t,l])=>`<button class="${adm.tab===t?'on':''}" data-tab="${t}">${l}</button>`).join('')}</div>`:''}<div class="adm-b">${body}</div>`;
 }
