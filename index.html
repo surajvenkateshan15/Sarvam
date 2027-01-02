@@ -228,7 +228,6 @@ section{position:relative}
 .c-sports{background:linear-gradient(160deg,#8a2434,#4a1220)}
 .c-fun{background:linear-gradient(160deg,#cf6a37,#8f3a18)}
 .c-faculty{background:linear-gradient(160deg,#2f6470,#16323a)}
-.c-movie{background:linear-gradient(160deg,#5a1410,#160606)}
 .c-trad{background:linear-gradient(160deg,#42704b,#233b29)}
 .c-cultural{background:linear-gradient(160deg,#d3ab5a,#8d6a22);color:#2b1014}
 .ec-top{display:flex;justify-content:space-between;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
@@ -864,9 +863,10 @@ const DEPTS = [
   {id:'rai',ab:'RAI',fn:'Robotics and Artificial Intelligence',c:'#7a3fb5',dress:'Purple / Violet'},
   {id:'cys',ab:'CYS',fn:'Cyber Security',c:'#2f5bd0',dress:'Blue'}];
 const onDark=c=>({'#8c1d2f':'#d0506a','#7a3fb5':'#a873dd','#2f5bd0':'#6c90f0'}[c]||c);   // lighter version for bars on dark panels
-/* only the categories in SCORE_CATS give department points; faculty games and the movie don't */
-const CAT = {sports:'Sports',fun:'Student Games',faculty:'Faculty Games',trad:'Traditional',cultural:'Cultural',movie:'Movie'};
+/* only the categories in SCORE_CATS give department points; faculty games don't */
+const CAT = {sports:'Sports',fun:'Student Games',faculty:'Faculty Games',trad:'Traditional',cultural:'Cultural'};
 /* form = official registration link (opens in a new tab) · contacts = [name, phone] · team = team size · extra = [label, url] more forms */
+const GAME_CO = [['B. Dhathri','93903 00285'],['Suraj','63748 08659']];   // coordinators for the 7 and 8 January games
 const EVENTS = [
   {id:'volleyball',cat:'sports',name:'Volleyball',start:'2026-12-21T15:45',end:'18:30',venue:'Volleyball Court',team:'6 players per team',desc:'Inter-department volleyball matches.',form:'https://forms.cloud.microsoft/r/dLbYuDyN0F',contacts:[['Rathish', '88254 98968'], ['Hrithik', '82483 70046']]},
   {id:'footballt',cat:'sports',name:'Football',start:'2026-12-22T15:45',end:'18:30',venue:'Football Court',desc:'Football tournament with cash prizes for winners and runners-up.',team:'7 per team (including goalkeeper)',form:'https://forms.cloud.microsoft/r/LzNmMKzMXW',contacts:[['Linkesh', '73970 74785'], ['Surdish', '82480 54974']]},
@@ -875,29 +875,28 @@ const EVENTS = [
   {id:'basketballg',cat:'sports',name:'Basketball (Girls)',start:'2026-12-30T15:45',end:'18:30',venue:'Old Basketball Court',team:'5 to 8 players per team',desc:'Inter-department basketball matches for girls.',form:'https://forms.cloud.microsoft/r/UY2eNtRNiW',contacts:[['Niharika', '72074 65591']]},
   {id:'basketballb',cat:'sports',name:'Basketball (Boys)',start:'2026-12-30T15:45',end:'18:30',venue:'Old Basketball Court',team:'5 to 8 players per team',desc:'Inter-department basketball matches for boys.',form:'https://forms.cloud.microsoft/r/AArdj1FFCA',contacts:[['Sanjay', '93441 34628'], ['Suraj', '63748 08659']]},
   {id:'cricket',cat:'sports',name:'Cricket',start:'2027-01-01T09:45',end:'18:30',venue:'Cricket Ground',desc:'Cricket tournament with cash prizes for winners and runners-up.',team:'As per tournament rules',form:'https://forms.office.com/r/URgDgN90P1',contacts:[['Yuga', '99948 44484'], ['Yokesh', '70100 43165'], ['Pradeep', '82205 94537']]},
-  {id:'balloonhoop',cat:'fun',name:'Balloon Hoop Balance',desc:'A SARVAM game for students. Rules will be shared soon.'},
-  {id:'biscuit',cat:'fun',name:'Biscuit Challenge',desc:'Move the biscuit across your face — no eating required.'},
-  {id:'sack',cat:'fun',name:'Sack Race',desc:'Hop to the finish line inside a sack — the classic festival race.'},
-  {id:'tugofwar',cat:'fun',name:'Tug of War',start:'2027-01-04T00:00',nt:1,desc:'Test your strength, grip and team spirit.',team:'7–12 members',form:'https://forms.office.com/r/GyuiSeAVkS'},
+  {id:'balloonhoop',cat:'fun',name:'Balloon Hoop Balance',start:'2027-01-07T16:30',venue:'Flagpole',team:'8 teams, one boy and one girl per team',contacts:GAME_CO,desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'biscuit',cat:'fun',name:'Biscuit Challenge',start:'2027-01-08T17:00',venue:'Flagpole',team:'5 boys and 5 girls',contacts:GAME_CO,desc:'Move the biscuit across your face — no eating required.'},
+  {id:'sack',cat:'fun',name:'Sack Race',start:'2027-01-07T16:00',venue:'Flagpole',team:'10 boys and 10 girls',contacts:GAME_CO,desc:'Hop to the finish line inside a sack — the classic festival race.'},
+  {id:'tugofwar',cat:'fun',name:'Tug of War',start:'2027-01-08T16:00',venue:'Flagpole',team:'7 members',contacts:GAME_CO,desc:'Test your strength, grip and team spirit.',form:'https://forms.office.com/r/GyuiSeAVkS'},
   {id:'pullme',cat:'fun',name:'Pull Me Along',desc:'A SARVAM game for students. Rules will be shared soon.'},
   {id:'cupball',cat:'fun',name:'Cup and Ball',desc:'A SARVAM game for students. Rules will be shared soon.'},
-  {id:'cupstack',cat:'fun',name:'Cup Stacking',desc:'A SARVAM game for students. Rules will be shared soon.'},
-  {id:'sponge',cat:'fun',name:'Sponge Wars',desc:'A SARVAM game for students. Rules will be shared soon.'},
-  {id:'balloonburst',cat:'fun',name:'Balloon Burst',desc:'A SARVAM game for students. Rules will be shared soon.'},
-  {id:'ironarms',cat:'fun',name:'Iron Arms',desc:'A SARVAM game for students. Rules will be shared soon.'},
-  {id:'spinrun',cat:'fun',name:'Spin and Run',desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'cupstack',cat:'fun',name:'Cup Stacking',start:'2027-01-07T17:30',venue:'Flagpole',team:'8 teams, 2 members per team',contacts:GAME_CO,desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'sponge',cat:'fun',name:'Sponge Wars',start:'2027-01-08T17:30',venue:'Near the flagpole',team:'3 members',contacts:GAME_CO,desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'balloonburst',cat:'fun',name:'Balloon Burst',start:'2027-01-08T17:15',venue:'In front of the stage',team:'5 boys and 5 girls',contacts:GAME_CO,desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'ironarms',cat:'fun',name:'Iron Arms',start:'2027-01-08T17:15',venue:'In front of the stage',team:'5 boys and 5 girls',contacts:GAME_CO,desc:'A SARVAM game for students. Rules will be shared soon.'},
+  {id:'spinrun',cat:'fun',name:'Spin and Run',start:'2027-01-07T17:00',venue:'Near the main gate',team:'5 boys and 5 girls',contacts:GAME_CO,desc:'A SARVAM game for students. Rules will be shared soon.'},
   {id:'impossible',cat:'fun',name:'Impossible Path',desc:'A SARVAM game for students. Rules will be shared soon.'},
-  {id:'fac-sponge',cat:'faculty',name:'Sponge Wars',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
-  {id:'fac-cuppyramid',cat:'faculty',name:'Cup Pyramid',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
-  {id:'fac-musicalchairs',cat:'faculty',name:'Musical Chairs',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
-  {id:'fac-lemon',cat:'faculty',name:'Lemon and Spoon',desc:'Balance a lemon on a spoon and race to the finish line without dropping it.'},
-  {id:'fac-tugofwar',cat:'faculty',name:'Tug of War',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
-  {id:'fac-chairrelay',cat:'faculty',name:'Chair Relay',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
-  {id:'fac-dialogue',cat:'faculty',name:'Guess the Dialogue',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-sponge',cat:'faculty',name:'Sponge Wars',start:'2027-01-08T12:30',venue:'Flagpole',contacts:GAME_CO,desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-cuppyramid',cat:'faculty',name:'Cup Pyramid',start:'2027-01-08T11:45',venue:'Flagpole',contacts:GAME_CO,desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-musicalchairs',cat:'faculty',name:'Musical Chairs',start:'2027-01-08T11:30',venue:'In front of the stage',contacts:GAME_CO,desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-lemon',cat:'faculty',name:'Lemon and Spoon',start:'2027-01-08T11:15',venue:'Flagpole',contacts:GAME_CO,desc:'Balance a lemon on a spoon and race to the finish line without dropping it.'},
+  {id:'fac-tugofwar',cat:'faculty',name:'Tug of War',start:'2027-01-08T11:00',venue:'Flagpole',contacts:GAME_CO,desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-chairrelay',cat:'faculty',name:'Chair Relay',start:'2027-01-08T12:00',venue:'Flagpole',contacts:GAME_CO,desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-dialogue',cat:'faculty',name:'Guess the Dialogue',start:'2027-01-08T12:15',venue:'Flagpole',contacts:GAME_CO,desc:'A SARVAM game for faculty. Rules will be shared soon.'},
   {id:'fac-balloonhoop',cat:'faculty',name:'Balloon Hoop Balance',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
-  {id:'fac-balloonbasket',cat:'faculty',name:'Balloon in the Basketball',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
+  {id:'fac-balloonbasket',cat:'faculty',name:'Balloon in the Basket',start:'2027-01-08T12:30',contacts:GAME_CO,desc:'A SARVAM game for faculty. Rules will be shared soon.'},
   {id:'fac-basketball',cat:'faculty',name:'Basket the Ball',desc:'A SARVAM game for faculty. Rules will be shared soon.'},
-  {id:'movie',cat:'movie',name:'Movie Night — Pushpa 2: The Rule',start:'2026-12-28T16:30',end:'19:30',venue:'Auditorium Hall',desc:'Thaggede Le! A special SARVAM screening of Pushpa 2: The Rule.',form:'https://www.theticket9.com/event/sarvam-movie-night-pushpa-2',ticket:'₹99 (regular ₹149) with coupon code SARVAM4YOU'},
   {id:'kolam',cat:'trad',name:'Kolam',desc:'The traditional floor art of Tamil Nadu, designed department by department.'},
   {id:'uriyadi',cat:'trad',name:'Uriyadi',desc:'The pot-breaking festival game, run with a safe target format.'},
   {id:'pongal',cat:'trad',name:'Pongal Making',start:'2027-01-05T08:30',desc:'Cook the festival dish together — faculty-supervised.',form:'https://forms.office.com/r/RQ6qHMdWqj'},
@@ -936,9 +935,10 @@ const dept=id=>DEPTS.find(d=>d.id===id);
 const fmtDate=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const fmtT=e=>e.nt?'Time to be announced':e.end?fmtTime(e.start)+' to '+fmtTime(e.start.slice(0,11)+e.end):fmtTime(e.start);
 const fmtTime=iso=>new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-function evStatus(e){ if(e.status) return e.status; if(!e.start) return 'Upcoming'; const t=+new Date(e.start),t2=e.end?+new Date(e.start.slice(0,11)+e.end):t+4*36e5,n=Date.now(); return n<t?'Upcoming':n<t2?'Ongoing':'Completed'; }
+function evStatus(e){ if(e.status) return e.status; if(!e.start) return 'Upcoming'; const t=+new Date(e.start),t2=e.end?+new Date(e.start.slice(0,11)+e.end):t+(e.cat==='fun'||e.cat==='faculty'?1:4)*36e5,n=Date.now(); return n<t?'Upcoming':n<t2?'Ongoing':'Completed'; }
+const evTitle=e=>e.name+(e.cat==='faculty'?' (Faculty)':'');   // some games run for both students and faculty
 const stCls={Upcoming:'up',Ongoing:'og',Completed:'cp',Postponed:'pp',Cancelled:'cn'};
-const ptsLabel=e=>{ if(e.cat==='faculty') return 'For faculty'; if(e.cat==='movie') return 'Special screening'; const m=(LIVE.scores||{})[e.id]; return m&&Object.values(m).some(v=>+v)?'Results out':'Counts to overall'; };
+const ptsLabel=e=>{ if(e.cat==='faculty') return 'For faculty'; const m=(LIVE.scores||{})[e.id]; return m&&Object.values(m).some(v=>+v)?'Results out':'Counts to overall'; };
 
 /* ======================================================================
    scroll engine
@@ -1113,7 +1113,7 @@ renderEvents(); watch();
 $('#evChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]'); if(b){evFilter=b.dataset.f;renderEvents()}});
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-ev]'); if(c) openEvent(c.dataset.ev); });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-ev]')){e.preventDefault();openEvent(e.target.dataset.ev)} });
-const COLS={sports:'linear-gradient(160deg,#8a2434,#4a1220)',fun:'linear-gradient(160deg,#cf6a37,#8f3a18)',faculty:'linear-gradient(160deg,#2f6470,#16323a)',movie:'linear-gradient(160deg,#5a1410,#160606)',trad:'linear-gradient(160deg,#42704b,#233b29)',cultural:'linear-gradient(160deg,#d3ab5a,#8d6a22)'};
+const COLS={sports:'linear-gradient(160deg,#8a2434,#4a1220)',fun:'linear-gradient(160deg,#cf6a37,#8f3a18)',faculty:'linear-gradient(160deg,#2f6470,#16323a)',trad:'linear-gradient(160deg,#42704b,#233b29)',cultural:'linear-gradient(160deg,#d3ab5a,#8d6a22)'};
 const T7='Teams arriving late for their scheduled match will be disqualified.', DISC='All players must maintain discipline and sportsmanship throughout the tournament.';
 const RULES={
  volleyball:['Each team must consist of 6 players.','All matches will follow a knockout format.',T7,"The umpire's decision will be final and binding.",DISC],
@@ -1127,12 +1127,12 @@ const RULES={
 let curEv=null;
 function openEvent(id){ const e=evById(id); if(!e)return; curEv=e;
   $('#evCat').textContent=CAT[e.cat]; $('#evT').textContent=e.name; $('#evD').textContent=e.desc;
-  $('#evP').style.background=COLS[e.cat]; $('#evP').innerHTML=`<svg viewBox="0 0 200 200"><use href="#potico"/></svg><span>${e.cat==='movie'?'Movie screening':'Official poster coming soon'}</span>`;
+  $('#evP').style.background=COLS[e.cat]; $('#evP').innerHTML=`<svg viewBox="0 0 200 200"><use href="#potico"/></svg><span>Official poster coming soon</span>`;
   const row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`; const tba='To be announced';
   const contactHtml=e=>(e.contacts?e.contacts.map(([n,t])=>`${esc(n)} — <a href="tel:${t.replace(/[^+\d]/g,'')}">${esc(t)}</a>`).join('<br>'):'Event coordinators listed on the registration form')+(e.extra?'<br><br>'+e.extra.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>`).join('<br>'):'');
-  $('#evDl').innerHTML=row('Date',e.start?fmtDate(e.start):tba)+row('Time',e.start?(e.nt?tba:e.end?fmtT(e):fmtTime(e.start)+' onwards'):tba)+row('Venue',esc(e.venue||tba))+(e.cat==='movie'?row('Ticket',esc(e.ticket)):(e.cat==='faculty'?'':row('Points',ptsLabel(e)))+row('Team size',esc(e.team||tba))+row('Eligibility',e.cat==='faculty'?'Amrita Chennai faculty':'Amrita Chennai students')+row('Deadline',tba)+row('Contact',contactHtml(e)))+row('Status',e.start?evStatus(e):'Upcoming');
+  $('#evDl').innerHTML=row('Date',e.start?fmtDate(e.start):tba)+row('Time',e.start?(e.nt?tba:e.end?fmtT(e):fmtTime(e.start)+' onwards'):tba)+row('Venue',esc(e.venue||tba))+(e.cat==='faculty'?'':row('Points',ptsLabel(e)))+row('Team size',esc(e.team||tba))+row('Eligibility',e.cat==='faculty'?'Amrita Chennai faculty':'Amrita Chennai students')+row('Deadline',tba)+row('Contact',contactHtml(e))+row('Status',e.start?evStatus(e):'Upcoming');
   { const r=RULES[e.id]; $('#evRules').hidden=!r; $('#evRl').innerHTML=r?r.map(x=>'<li>'+esc(x)+'</li>').join(''):''; }
-  { const rb=$('#evReg'), has=extLink(e.form); rb.style.display=(e.cat==='cultural'&&!has)||(e.cat==='movie'&&evStatus(e)==='Completed')?'none':''; rb.disabled=!has; rb.textContent=has?(e.cat==='movie'?'Book tickets':'Register for this event'):'Registration opens soon'; }
+  { const rb=$('#evReg'), has=extLink(e.form); rb.style.display=e.cat==='cultural'&&!has?'none':''; rb.disabled=!has; rb.textContent=has?'Register for this event':'Registration opens soon'; }
   openM('#evM'); history.replaceState(null,'','#event='+id); }
 $('#evReg').onclick=()=>openReg(curEv.id);
 $('#evLink').onclick=()=>{ const u=location.origin+location.pathname+'#event='+curEv.id; navigator.clipboard&&navigator.clipboard.writeText(u); $('#evLink').textContent='Event link copied'; setTimeout(()=>$('#evLink').textContent='Copy link',1800); };
@@ -1157,12 +1157,10 @@ const SC_CHIPS=[['all','All'],['sports','Sports'],['fun','Student Games'],['facu
 function renderSchedule(){
   $('#scChips').innerHTML=SC_CHIPS.map(([k,l])=>`<button class="chip ${scFilter===k?'on':''}" data-s="${k}" aria-pressed="${scFilter===k}">${l}</button>`).join('');
   const s=settings(), items=[];
-  EVENTS.filter(e=>e.start).forEach(e=>items.push({t:+new Date(e.start),cat:e.cat==='movie'?'celebration':e.cat,name:e.name,when:`${fmtDate(e.start)} · ${e.nt?'time TBA':e.end?fmtT(e):fmtTime(e.start)+' onwards'}`,venue:e.venue||'Venue to be announced',st:evStatus(e),ev:e}));
+  EVENTS.filter(e=>e.start).forEach(e=>items.push({t:+new Date(e.start),cat:e.cat,name:evTitle(e),when:`${fmtDate(e.start)} · ${e.nt?'time TBA':e.end?fmtT(e):fmtTime(e.start)+' onwards'}`,venue:e.venue||'Venue to be announced',st:evStatus(e),ev:e}));
   const dj=s.djDate?+new Date(s.djDate):9e15;
   items.push({t:dj,cat:'celebration',name:'Night Life — DJ Night with MJ Merwin',when:s.djDate?`${fmtDate(s.djDate)} · ${fmtTime(s.djDate)}${s.djDate===CFG.djDate?' to '+fmtTime(CFG.djEnd):' onwards'}`:'Date to be announced',venue:'Cricket Ground',st:djOver()?'Completed':Date.now()>=dj?'Ongoing':'Upcoming'});
   items.sort((a,b)=>a.t-b.t);
-  items.push({t:9e15,cat:'fun',name:'Student games',when:'Date & time to be announced',venue:'Venue to be announced',st:'Upcoming'});
-  items.push({t:9e15,cat:'faculty',name:'Faculty games',when:'Date & time to be announced',venue:'Venue to be announced',st:'Upcoming'});
   items.push({t:9e15,cat:'trad',name:'Traditional events',when:'Date & time to be announced',venue:'Venue to be announced',st:'Upcoming'});
   items.push({t:9e15,cat:'celebration',name:'Main Pongal celebration',when:s.mainDate?(CFG.mainEnd?new Date(s.mainDate).getDate()+' – '+fmtDate(CFG.mainEnd):fmtDate(s.mainDate)+' · '+fmtTime(s.mainDate)):'Date to be announced',venue:'Chennai Campus',st:'Upcoming'});
   $('#tlItems').innerHTML=items.filter(i=>scFilter==='all'||i.cat===scFilter).map((i,k)=>`<div class="ti rv ${i.st==='Completed'?'done':i.st==='Ongoing'?'live':''}" style="--d:${k*50}ms"><span class="when">${i.when}</span><h3>${esc(i.name)}</h3>
@@ -1173,7 +1171,7 @@ $('#scChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');
 function tlProg(){ const tl=$('#tl'),r=tl.getBoundingClientRect(); tl.style.setProperty('--tp',clamp((innerHeight*.6-r.top)/r.height).toFixed(3)); }
 addEventListener('scroll',tlProg,{passive:true});
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-ics]'); if(!a)return; e.preventDefault(); const ev=evById(a.dataset.ics); const d=ev.start.replace(/[-:]/g,'')+'00';
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SARVAM 2027//EN','BEGIN:VEVENT',`UID:${ev.id}@sarvam2027`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART:${d}`,...(ev.end?[`DTEND:${(ev.start.slice(0,11)+ev.end).replace(/[-:]/g,'')}00`]:[]),`SUMMARY:SARVAM 2027 — ${ev.name}`,`LOCATION:${ev.venue}, Amrita Chennai Campus`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SARVAM 2027//EN','BEGIN:VEVENT',`UID:${ev.id}@sarvam2027`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART:${d}`,...(ev.end?[`DTEND:${(ev.start.slice(0,11)+ev.end).replace(/[-:]/g,'')}00`]:[]),`SUMMARY:SARVAM 2027 — ${evTitle(ev)}`,`LOCATION:${ev.venue?ev.venue+', ':''}Amrita Chennai Campus`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
   dl(`sarvam2027-${ev.id}.ics`,ics,'text/calendar'); });
 function dl(name,text,type='text/plain'){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),500); }
 
